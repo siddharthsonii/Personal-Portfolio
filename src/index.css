@@ -27,3 +27,6 @@ button { cursor: pointer; }
 .caret::after { content: ''; display: inline-block; width: 0.56em; height: 1.05em; margin-left: 2px; vertical-align: -0.18em; background: var(--color-ring); animation: blink 1.1s steps(1) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .caret::after { animation: none; } .cap { transition: none; } }
+.viewer[open] { animation: viewer 0.28s cubic-bezier(0.2, 0.8, 0.2, 1); }
+@keyframes viewer { from { opacity: 0; transform: translateY(24px); } }
+@media (prefers-reduced-motion: reduce) { .viewer[open] { animation: none; } }
