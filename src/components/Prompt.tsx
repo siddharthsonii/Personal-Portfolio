@@ -1,6 +1,7 @@
 import { useInView, useReducedMotion } from 'motion/react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { answers, noAnswer } from '../content';
+import { setSound } from '../sound';
 import { board, fromCode, press, release } from '../keys';
 
 /** Types sample questions by itself until a visitor takes over. Answers are written in content.ts. */
@@ -11,6 +12,7 @@ export function Prompt() {
   const [text, setText] = useState(calm ? answers[0].ask : '');
   const [reply, setReply] = useState(calm ? answers[0].say : '');
   const [mine, setMine] = useState(false);
+  const [loud, setLoud] = useState(false);
   const run = useRef(0);
   const live = useRef({ text, mine }); live.current = { text, mine };
 
@@ -30,7 +32,7 @@ export function Prompt() {
     let stop = false; let n = 0;
     const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
     (async () => {
-      await wait(1500);
+      await wait(2500);
       while (!stop) {
         const { ask, say } = answers[n++ % 5]; setText(''); setReply('');
         for (let i = 1; i <= ask.length && !stop; i++) { const c = ask[i - 1]; press(c === '?' ? '/' : c); setText(ask.slice(0, i)); await wait(62 + Math.random() * 60); }
@@ -69,7 +71,12 @@ export function Prompt() {
             className="w-full bg-transparent text-[16px] caret-ring !outline-none placeholder:text-mute" /></label>
         <button type="submit" className="cap lit !rounded-xl !p-1 !pb-2 font-sans font-semibold"><span className="!min-h-9 !rounded-lg !px-4">Ask</span></button>
       </form>
-      <p aria-live={mine ? 'polite' : 'off'} className="min-h-[4.6em] px-4 pt-2 pb-2 leading-[1.45] sm:min-h-[3.1em]">{reply || <span className="text-mute">{mine ? 'Answers are ones I wrote in advance, not a live model.' : ''}</span>}</p>
+      <div className="flex items-start">
+      <p aria-live={mine ? 'polite' : 'off'} className="min-h-[4.6em] flex-1 px-4 pt-2 pb-2 leading-[1.45] sm:min-h-[3.1em]">{reply || <span className="text-mute">{mine ? 'Answers are ones I wrote in advance, not a live model.' : ''}</span>}</p>
+        <button type="button" aria-label="Key sounds" title={loud ? 'Turn key sounds off' : 'Turn key sounds on'} aria-pressed={loud} onClick={() => { setSound(!loud); setLoud(!loud); press('enter'); }} className={`grid size-11 flex-none place-items-center rounded-xl transition-colors hover:text-bone ${loud ? 'text-ring' : 'text-mute'}`}>
+          <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5 fill-none stroke-current stroke-2 [stroke-linecap:round] [stroke-linejoin:round]"><path d="M4 9.5v5h3.5L12 18.500V5.500L7.500 9.500Z" />{loud ? <path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11" /> : <path d="m16 9.500 5 5m0-5-5 5" />}</svg>
+        </button>
+      </div>
     </div>
   );
 }
