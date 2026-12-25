@@ -1,10 +1,13 @@
 import { motion } from 'motion/react';
-import { resume, resumeDownload, title } from '../content';
+import { useState } from 'react';
+import { resumeDownload, title } from '../content';
+import { ResumeViewer } from './ResumeViewer';
 import { Rise } from './ui';
 
 const btn = 'inline-flex min-h-13 items-center rounded-full border border-night px-7 text-[18px] font-medium transition-colors duration-200';
 
 export function Resume() {
+  const [reading, setReading] = useState(false);
   return (
     <section id="resume" className="px-[clamp(10px,2vw,32px)] pt-[10svh]">
       <div className="grid overflow-hidden rounded-[26px] bg-bone text-night md:min-h-[460px] md:grid-cols-[1.25fr_1fr]">
@@ -13,7 +16,7 @@ export function Resume() {
           <div>
             <p className="max-w-[30em] text-[19px] leading-snug">The full story on two pages: every role, project and tool, as a PDF.</p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <a href={resume} target="_blank" rel="noreferrer" className={`${btn} bg-night text-bone hover:border-ring hover:bg-ring hover:text-night`}>View resume</a>
+              <button type="button" aria-haspopup="dialog" onClick={() => setReading(true)} className={`${btn} bg-night text-bone hover:border-ring hover:bg-ring hover:text-night`}>View resume</button>
               <a href={resumeDownload} download="SiddharthSoni_Resume.pdf" className={`${btn} hover:bg-night hover:text-bone`}>Download PDF</a>
             </div>
           </div>
@@ -28,6 +31,7 @@ export function Resume() {
           ))}
         </div>
       </div>
+      <ResumeViewer open={reading} onClose={() => setReading(false)} />
     </section>
   );
 }

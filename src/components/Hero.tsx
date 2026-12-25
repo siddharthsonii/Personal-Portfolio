@@ -1,5 +1,5 @@
 import { motion, useScroll, useTransform } from 'motion/react';
-import { resume, title } from '../content';
+import { title } from '../content';
 import { fireShutter } from '../lens';
 import { Magnet, Rise } from './ui';
 
@@ -18,7 +18,7 @@ export function Hero() {
       <motion.div style={{ opacity: fade }} initial={{ y: 24 }} animate={{ y: 0 }} transition={{ duration: 1, delay: 0.7 }} className="relative max-w-[370px] sm:max-w-[min(370px,max(250px,29vw))]">
         <h2 className="big mb-3 text-[clamp(31px,3.2vw,56px)] whitespace-nowrap">{title}</h2>
         <p className="text-[18px] leading-[1.45]">Based in Bengaluru. I’ve spent over five years building web platforms and APIs, and now AI-assisted systems.</p>
-        <div className="mt-6 flex flex-wrap gap-3"><Magnet href="#work" solid>See my work</Magnet><Magnet href={resume}>Resume</Magnet></div>
+        <div className="mt-6 flex flex-wrap gap-3"><Magnet href="#work" solid>See my work</Magnet><Magnet href="#resume">Resume</Magnet></div>
       </motion.div>
     </section>
   );

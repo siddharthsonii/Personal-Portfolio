@@ -15,3 +15,6 @@ body { background: var(--color-night); color: var(--color-bone); font: 400 17px/
 button { cursor: pointer; }
 .huge { font-weight: 560; letter-spacing: -0.048em; line-height: 0.88; }
 .big { font-weight: 540; letter-spacing: -0.045em; line-height: 0.98; }
+.viewer[open] { animation: viewer 0.28s cubic-bezier(0.2, 0.8, 0.2, 1); }
+@keyframes viewer { from { opacity: 0; transform: translateY(24px); } }
+@media (prefers-reduced-motion: reduce) { .viewer[open] { animation: none; } }
