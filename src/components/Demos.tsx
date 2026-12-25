@@ -17,10 +17,26 @@ function useSteps(steps: number, ms: number, still: number) {
 }
 const spring = { type: 'spring', stiffness: 260, damping: 26 } as const;
 const Panel = ({ children, r }: { children: ReactNode; r: React.Ref<HTMLDivElement> }) => (
-  <div ref={r} aria-hidden="true" className="flex h-full flex-col justify-center gap-3 p-5 text-[15px] leading-snug md:p-[clamp(20px,3vw,52px)] md:text-[17px]">{children}</div>
+  <div ref={r} aria-hidden="true" className="flex h-full flex-col justify-center gap-3 p-4 text-[15px] leading-snug md:p-[clamp(20px,3vw,52px)] md:text-[17px]">{children}</div>
 );
 const box = 'rounded-2xl bg-[#232326]';
 
+function Identity() {
+  const rows = [['Okta', 'Sign-in', 'asha.rao'], ['Entra ID', 'Groups', 'Engineering'], ['BambooHR', 'Role', 'Developer'], ['greytHR', 'Status', 'Active']];
+  const access = ['Email', 'Source code', 'Payroll'];
+  const [ref, n] = useSteps(9, 950, 5);
+  const left = n > 6;
+  return (
+    <Panel r={ref}>
+      <div className="hidden md:block"><span className="flex items-center gap-3"><span className="grid size-11 flex-none place-items-center rounded-full bg-bone font-semibold text-night">AR</span><span><b className="block">Asha Rao</b><span className="text-[14px] text-mute">One record, four systems</span></span></span></div>
+      <div className={`${box} divide-y divide-white/10 px-4`}>{rows.map(([src, k, v], i) => { const on = n > i; const gone = left && i === 3; return (
+        <div key={src} className="grid grid-cols-[5.6em_4.2em_minmax(0,1fr)] items-center gap-2 py-2 md:py-3"><motion.span animate={{ color: on ? '#f1efea' : '#6d6b66' }}>{src}</motion.span><span className="text-mute">{k}</span>
+          <motion.span initial={false} animate={{ opacity: on ? 1 : 0, x: on ? 0 : -22 }} transition={spring} className={`truncate text-right ${gone ? 'text-ring' : ''}`}>{gone ? 'Left' : v}</motion.span></div>); })}</div>
+      <span className="pt-1 text-mute">{n < 5 ? 'Matching records' : left ? 'Access removed everywhere' : 'Can access'}</span>
+      <div className="flex flex-wrap gap-2">{access.map((a, i) => { const ok = n > 4 && !left; return <motion.span key={a} initial={false} animate={{ backgroundColor: ok ? '#f1efea' : '#232326', color: ok ? '#0c0c0d' : '#a5a29b' }} transition={{ duration: 0.35, delay: i * 0.09 }} className={`rounded-full px-4 py-2 ${left ? 'line-through' : ''}`}>{a}</motion.span>; })}</div>
+    </Panel>
+  );
+}
 function Recipes() {
   const all = [['Vegetable korma', ['Milk', 'Nuts']], ['Lentil soup', ['Celery']], ['Peanut noodles', ['Nuts', 'Gluten', 'Soy']], ['Baked fish', ['Fish']], ['Rice pudding', ['Milk']]] as const;
   const filters = ['Everyone', 'No nuts', 'No milk'];
@@ -109,5 +125,5 @@ function News() {
     </Panel>
   );
 }
-const demos: Record<DemoName, () => ReactNode> = { recipes: Recipes, codegen: Codegen, persona: Persona, storage: Storage, chat: Chat, news: News };
+const demos: Record<DemoName, () => ReactNode> = { identity: Identity, recipes: Recipes, codegen: Codegen, persona: Persona, storage: Storage, chat: Chat, news: News };
 export const Demo = ({ name }: { name: DemoName }) => { const D = demos[name]; return <D />; };

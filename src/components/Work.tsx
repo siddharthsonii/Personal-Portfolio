@@ -7,16 +7,16 @@ import { Magnet, Rise } from './ui';
 /** Each card sticks, then shrinks back a little as the next one slides over it. */
 function Card({ p, i, all }: { p: Project; i: number; all: MotionValue<number> }) {
   const n = projects.length;
-  const scale = useTransform(all, [i / n, 1], [1, 1 - (n - 1 - i) * 0.035]);
+  const scale = useTransform(all, [i / n, 1], [1, 1 - (n - 1 - i) * 0.03]);
   return (
     <div className="sticky top-0 flex h-svh min-h-[600px] items-center px-[clamp(10px,2vw,32px)]">
-      <motion.article style={{ scale, top: `${i * 10 - 20}px` }} className="relative grid h-[84svh] min-h-[540px] w-full origin-top grid-rows-[auto_minmax(0,1fr)] overflow-hidden rounded-[26px] bg-[#e9e6df] text-night shadow-[0_-18px_50px_#0007] md:grid-cols-[minmax(0,.82fr)_minmax(0,1fr)] md:grid-rows-1">
-        <div className="flex flex-col justify-between gap-4 p-6 md:p-10">
+      <motion.article style={{ scale, top: `${i * 9 - 22}px` }} className="relative grid h-[90svh] min-h-[560px] md:h-[84svh] md:min-h-[540px] w-full origin-top grid-rows-[auto_minmax(0,1fr)] overflow-hidden rounded-[26px] bg-[#e9e6df] text-night shadow-[0_-18px_50px_#0007] md:grid-cols-[minmax(0,.82fr)_minmax(0,1fr)] md:grid-rows-1">
+        <div className="flex flex-col justify-between gap-3 p-5 md:p-10">
           <h3 className="big text-[clamp(38px,5.6vw,92px)] text-balance">{p.title}</h3>
           <div>
             <p className="max-w-[34em] leading-[1.45] md:text-[18px]">{p.text}</p>
-            <p className="mt-3 font-semibold">{p.stack}</p>
-            {p.code && <div className="mt-5 flex gap-3">
+            <p className="mt-2 font-semibold max-md:text-[15px] md:mt-3">{p.stack}</p>
+            {p.code && <div className="mt-4 flex gap-3 md:mt-5">
               {p.live && <Magnet href={p.live} label={`${p.title}, live site`}>Live site</Magnet>}
               <Magnet href={p.code} label={`${p.title}, code on GitHub`}>Code</Magnet></div>}
           </div>

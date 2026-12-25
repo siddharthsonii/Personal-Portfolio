@@ -16,7 +16,7 @@ export function Hero() {
       </h1>
       <button type="button" onClick={fireShutter} aria-label="Press the shutter" className="absolute top-1/2 left-1/2 size-[min(46vh,60vw)] -translate-1/2 rounded-full" />
       <motion.div style={{ opacity: fade }} initial={{ y: 24 }} animate={{ y: 0 }} transition={{ duration: 1, delay: 0.7 }} className="relative max-w-[370px] sm:max-w-[min(370px,max(250px,29vw))]">
-        <p className="text-[18px] leading-[1.45]">I’m a full-stack engineer in Bengaluru. I build web platforms, APIs and real-time apps, currently at Aquera Labs.</p>
+        <p className="text-[18px] leading-[1.45]">I’m a full-stack engineer in Bengaluru. For over five years I’ve built platforms and APIs, and I now work on enterprise identity at Aquera Labs.</p>
         <div className="mt-6 flex flex-wrap gap-3"><Magnet href="#work" solid>See my work</Magnet><Magnet href={resume}>Resume</Magnet></div>
       </motion.div>
     </section>

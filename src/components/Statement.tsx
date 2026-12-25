@@ -1,7 +1,7 @@
 import { motion, useScroll, useTransform, type MotionValue } from 'motion/react';
 import { useRef } from 'react';
 
-const text = 'The best part of a product is often the part you never see. The API that answers before you notice, the cache that takes the load, the message that lands the moment it’s sent. That’s the part I build.';
+const text = 'The best part of a product is often the part you never see. The sign-in that just works, the cache that takes the load, the message that lands the moment it’s sent. That’s the part I build.';
 const words = text.split(' ');
 
 function Word({ w, i, p }: { w: string; i: number; p: MotionValue<number> }) {

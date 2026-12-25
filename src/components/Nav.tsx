@@ -12,8 +12,8 @@ export function Nav() {
   return (
     <motion.header animate={{ y: away ? '-110%' : 0 }} transition={{ duration: 0.45, ease: [0.2, 0.8, 0.2, 1] }} onFocus={() => setAway(false)}
       className="fixed inset-x-0 top-0 z-30 flex h-16 items-center justify-between px-gut mix-blend-difference text-white">
-      <a href="#top" className="flex min-h-11 items-center font-semibold">Siddharth Soni</a>
-      <nav aria-label="Main" className="flex gap-5 sm:gap-9">
+      <a href="#top" className="flex min-h-11 items-center font-semibold whitespace-nowrap">Siddharth Soni</a>
+      <nav aria-label="Main" className="flex gap-3.5 text-[15px] sm:gap-9 sm:text-[17px]">
         {['Work', 'Experience', 'Contact'].map((n) => (
           <a key={n} href={`#${n.toLowerCase()}`} className="group relative flex min-h-11 items-center">{n}
             <span className="absolute inset-x-0 bottom-2 h-px origin-right scale-x-0 bg-current transition-transform duration-300 group-hover:origin-left group-hover:scale-x-100" /></a>

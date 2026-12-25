@@ -9,7 +9,7 @@ export function Tools() {
   return (
     <section className="px-gut pt-[20svh] pb-[10svh]">
       <h2 aria-label="Tools" className="huge pb-12 text-[clamp(52px,11vw,190px)]"><Rise text="Tools" onView /></h2>
-      <div className="flex flex-col gap-3 md:h-[440px] md:flex-row">
+      <div className="flex flex-col gap-3 md:h-[480px] md:flex-row">
         {tools.map(([name, list], i) => (
           <motion.div key={name} onPointerEnter={() => set(i)} animate={{ flexGrow: on === i ? 1.7 : 1 }} transition={{ type: 'spring', stiffness: 170, damping: 24 }}
             className={`flex min-w-0 basis-0 flex-col justify-between gap-8 rounded-[22px] p-6 transition-colors duration-300 max-md:basis-auto ${on === i ? 'bg-bone text-night' : 'bg-[#1a1a1c]'}`}>

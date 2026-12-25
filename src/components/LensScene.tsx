@@ -65,10 +65,10 @@ function Lens({ calm }: { calm: boolean }) {
     const open = v.open * (1 - Math.sin(Math.min(1, v.blink) * Math.PI) * 0.97);
     blades.current.forEach((b) => { if (b) { b.position.x = open * 0.92 + 0.004; b.rotation.z = 0.32 - open * 0.5; } });
 
-    const scale = narrow ? 0.68 : 0.92;
+    const scale = narrow ? 0.61 : 0.92;
     g.scale.setScalar(damp(g.scale.x, scale, 6, d));
     g.position.x = damp(g.position.x, end ? (narrow ? 0.1 : viewport.width * 0.2) : 0, 7, d);
-    g.position.y = damp(g.position.y, end ? viewport.height * 0.17 : narrow ? 0.05 : -0.04, 7, d);
+    g.position.y = damp(g.position.y, end ? viewport.height * 0.17 : narrow ? 0.2 : -0.04, 7, d);
     g.position.z = damp(g.position.z, zoom * 5.1, 9, d);
     const look = (1 - zoom) * idle, px = lens.x - (end ? 0.4 : 0), py = lens.y - (end ? 0.35 : 0);
     g.rotation.y = damp(g.rotation.y, (px * 0.62 + Math.sin(v.t * 0.5) * 0.06) * look + (1 - zoom) * 0.16 * (1 - idle), 4.5, d);
