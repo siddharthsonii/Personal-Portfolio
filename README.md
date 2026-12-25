@@ -12,3 +12,7 @@ React 19, TypeScript, Vite, Tailwind CSS, React Three Fiber, Motion and Lenis.
 - The 3D keyboard: `src/components/KeyboardScene.tsx`
 - Colours and type: `src/index.css`
 - Resume: replace `public/SiddharthSoni_Resume.pdf`, keeping the same file name
+
+## Lens site
+
+The earlier camera-lens version is served at `/lens`. Its code and text live in `lens/src`, with its content in `lens/src/content.ts`.
