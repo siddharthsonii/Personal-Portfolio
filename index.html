@@ -1,61 +1,16 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
-<title>Siddharth Soni</title>
-<meta name="claude:search" content="Personal portfolio website of Siddharth Soni, a full-stack engineer in Bengaluru. A bright page whose background colour changes for each project, with giant stretching letters and a 3D particle globe that reshapes into a different object for each project as you scroll. Interactive WebGL developer portfolio with work, experience, skills and contact.">
-<meta name="description" content="Siddharth Soni, full-stack engineer in Bengaluru. Member of Technical Staff at Aquera Labs.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f3f2f0">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23171514'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23ff6b3d'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Instrument+Sans:wght@400;500;600&family=Mukta:wght@800&display=swap">
-<link rel="stylesheet" href="style.css">
-</head><body>
-<a class="skip" href="#work">Skip to projects</a>
-<canvas id="gl" aria-hidden="true"></canvas>
-<header id="bar">
-  <a href="#top">Siddharth Soni</a>
-  <nav aria-label="Main"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
-</header>
-<main>
-  <section id="top" data-shape="globe">
-    <h1 aria-label="Siddharth Soni"><span class="line" aria-hidden="true">Siddharth</span><span class="line" aria-hidden="true">Soni</span></h1>
-    <div class="intro">
-      <p>Full-stack engineer in Bengaluru, building web platforms, APIs and real-time apps. Member of Technical Staff at Aquera Labs.</p>
-      <p class="acts"><a class="btn" href="#work">See my work</a><a class="btn line-btn" href="SiddharthSoni_Resume.pdf">Resume</a></p>
-    </div>
-  </section>
-
-  <section id="about" data-shape="orbit">
-    <p id="say">I like the parts of a product you never see. The API that answers before you notice, the cache that takes the load, the message that lands the moment it’s sent.</p>
-  </section>
-
-  <div id="work"></div>
-
-  <div id="paper">
-    <section id="experience" class="wrap">
-      <h2>Experience</h2>
-      <ol>
-        <li><h3>Aquera Labs</h3><div><b>Member of Technical Staff (MTS-3)</b><p>Bengaluru</p></div><span>Now</span></li>
-        <li><h3>Kabia Travels</h3><div><b>Software Development Engineer 1</b><p>Led development of a travel booking platform across frontend, backend and deployment. Set up its CI/CD pipelines and real-time messaging on Redis and AWS.</p></div><span>From June 2024</span></li>
-        <li><h3>Cedcoss</h3><div><b>Software Developer</b><p>Led a team of three on backend systems, scaled the Fooddesk platform to more than 10,000 users and cut API response time by 30%.</p></div><span>2021 to 2023</span></li>
-        <li><h3>Croblaze</h3><div><b>Web Developer, intern</b><p>Built responsive pages, tuned for load speed and cross-browser support.</p></div><span>2020</span></li>
-      </ol>
-      <p class="edu">B.Tech in Computer Science, IEC College of Engineering and Technology, 2017 to 2021. Backend Engineering Certification, Airtribe, 2023 to 2024.</p>
-    </section>
-    <section id="skills" class="wrap">
-      <h2>Toolkit</h2>
-      <dl id="kit"></dl>
-    </section>
-  </div>
-
-  <section id="contact" data-shape="namaste">
-    <h2>Say hello</h2>
-    <p class="mail"><a href="mailto:siddharth.soni588@gmail.com">siddharth.soni588@gmail.com</a><button id="copy" type="button">Copy</button></p>
-    <footer>
-      <ul><li><a href="https://www.linkedin.com/in/siddharthsonii">LinkedIn</a></li><li><a href="https://github.com/siddharthsonii">GitHub</a></li><li><a href="https://leetcode.com/u/siddharthsonii/">LeetCode</a></li><li><a href="https://twitter.com/siddharthsonii">X</a></li><li><a href="https://www.instagram.com/siddharthsonii_">Instagram</a></li></ul>
-      <p>From Jhansi, based in Bengaluru. Usually travelling or taking photos when I’m not coding.</p>
-    </footer>
-  </section>
-</main>
-<script src="main.js"></script>
-</body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Siddharth Soni</title>
+    <meta name="claude:search" content="Personal portfolio website of Siddharth Soni, a full-stack engineer in Bengaluru. A dark, cinematic page with a 3D camera lens that follows the cursor, stacked project cards with animated demos, experience, tools and contact. Interactive React developer portfolio and resume site." />
+    <meta name="description" content="Siddharth Soni, full-stack engineer in Bengaluru. Member of Technical Staff at Aquera Labs." />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0c0c0d" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%230c0c0d'/%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23ff4a33' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23f1efea'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,10 +1,14 @@
 # Siddharth Soni, portfolio
 
-Plain HTML, CSS and JavaScript (WebGL) with no build step or dependencies.
+React 19, TypeScript, Vite, Tailwind CSS, React Three Fiber, Motion and Lenis.
 
-- Text, experience and contact details: `index.html`
-- Projects and toolkit: the `projects` and `kit` lists near the top of `main.js`
-- Colours and type: the variables at the top of `style.css`
-- Resume: replace `SiddharthSoni_Resume.pdf`, keeping the same file name
+    npm install
+    npm run dev      # local development
+    npm run build    # type check and production build into dist
 
-To preview locally, run `npx serve` or open `index.html`. `vercel.json` tells Vercel to serve the files as they are, with no build.
+- All text, projects, jobs and links: `src/content.ts`
+- Headline and intro: `src/components/Hero.tsx` and `Statement.tsx`
+- Project animations: `src/components/Demos.tsx`
+- The 3D lens: `src/components/LensScene.tsx`
+- Colours and type: `src/index.css`
+- Resume: replace `public/SiddharthSoni_Resume.pdf`, keeping the same file name
