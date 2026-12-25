@@ -7,7 +7,7 @@ function Session({ run }: { run: [string, string][] }) {
   return (
     <div className="flex h-full flex-col gap-4 p-6 font-mono text-[14px] leading-relaxed md:p-9 md:text-[16px]">
       {run.map(([who, line], i) => (
-        <motion.div key={line} initial={{ opacity: 0.12, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 + i * 0.42, duration: 0.35 }}
+        <motion.div key={line} initial={{ opacity: 0.12, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 + i * 0.2, duration: 0.35 }}
           className={who === 'you' ? 'self-end rounded-2xl rounded-br-md bg-bone px-5 py-3 font-sans text-[17px] text-night' : who === 'out' ? 'mt-1 border-t border-white/15 pt-5 font-sans text-[19px]' : 'flex gap-3 whitespace-pre-wrap text-mute'}>
           {who === 'tool' && <span className="text-ring">run</span>}{line}
         </motion.div>

@@ -32,8 +32,9 @@ export function Prompt() {
     let stop = false; let n = 0;
     const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
     (async () => {
-      await wait(2500);
+      await wait(1500);
       while (!stop) {
+        if (board.scroll > 0.12) { await wait(300); continue; } // rest while the keys are in the air
         const { ask, say } = answers[n++ % 5]; setText(''); setReply('');
         for (let i = 1; i <= ask.length && !stop; i++) { const c = ask[i - 1]; press(c === '?' ? '/' : c); setText(ask.slice(0, i)); await wait(62 + Math.random() * 60); }
         if (stop) return; await wait(320); press('enter', 170); stream(say); await wait(5200 + say.length * 12);

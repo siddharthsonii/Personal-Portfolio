@@ -28,7 +28,7 @@ export function Hero() {
   const y = useTransform(p, [0.02, 0.22], ['0svh', '-12svh']);
   const visibility = useTransform(p, (v) => (v > 0.21 && !calm ? 'hidden' : 'visible'));
   return (
-    <section id="top" ref={ref} className={calm ? 'relative h-svh' : 'relative h-[320svh]'}>
+    <section id="top" ref={ref} className={calm ? 'relative h-svh' : 'relative h-[215svh]'}>
       <div className="sticky top-0 h-svh min-h-[600px] overflow-hidden" onPointerMove={(e) => { board.x = (e.clientX / innerWidth) * 2 - 1; board.y = 1 - (e.clientY / innerHeight) * 2; }}>
         <div className="absolute inset-0"><Quiet><Suspense fallback={null}><KeyboardScene live={live} calm={calm} /></Suspense></Quiet></div>
         <motion.div style={calm ? undefined : { opacity, y, visibility }} className="pointer-events-none relative flex h-full flex-col items-center px-gut pt-[clamp(76px,11svh,120px)]">
