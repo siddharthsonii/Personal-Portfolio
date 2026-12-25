@@ -1,0 +1,20 @@
+@import 'tailwindcss' source('.');
+@import '@fontsource-variable/host-grotesk';
+@theme {
+  --font-sans: 'Host Grotesk Variable', system-ui, sans-serif;
+  --color-night: #0c0c0d;
+  --color-bone: #f1efea;
+  --color-mute: #a5a29b;
+  --color-ring: #ff4a33;
+  --spacing-gut: clamp(18px, 3.6vw, 60px);
+}
+:root { color-scheme: dark; }
+body { background: var(--color-night); color: var(--color-bone); font: 400 17px/1.5 var(--font-sans); overflow-x: clip; -webkit-font-smoothing: antialiased; }
+::selection { background: var(--color-ring); color: #0c0c0d; }
+:focus-visible { outline: 2px solid var(--color-ring); outline-offset: 4px; }
+button { cursor: pointer; }
+.huge { font-weight: 560; letter-spacing: -0.048em; line-height: 0.88; }
+.big { font-weight: 540; letter-spacing: -0.045em; line-height: 0.98; }
+.viewer[open] { animation: viewer 0.28s cubic-bezier(0.2, 0.8, 0.2, 1); }
+@keyframes viewer { from { opacity: 0; transform: translateY(24px); } }
+@media (prefers-reduced-motion: reduce) { .viewer[open] { animation: none; } }
