@@ -5,7 +5,7 @@ import { Rise } from './ui';
 
 /** Four columns; the one under the pointer opens up. */
 export function Tools() {
-  const [on, set] = useState(1);
+  const [on, set] = useState(0);
   return (
     <section className="px-gut pt-[20svh] pb-[10svh]">
       <h2 aria-label="Tools" className="huge pb-12 text-[clamp(52px,11vw,190px)]"><Rise text="Tools" onView /></h2>
