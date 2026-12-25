@@ -1,8 +1,9 @@
+import type { Vector3 } from 'three';
 import { click } from './sound';
 
 /** Shared between the prompt and the 3D keyboard. Ids are characters, or names such as "enter". */
 export type Hit = { id: string; at: number };
-export const board = { held: new Map<string, number>(), hits: [] as Hit[], scroll: 0, x: 0, y: 0, typed: null as null | ((id: string) => void) };
+export const board = { held: new Map<string, number>(), hits: [] as Hit[], scroll: 0, tap: null as Vector3 | null, x: 0, y: 0, typed: null as null | ((id: string) => void) };
 
 const now = () => performance.now();
 export function press(id: string, ms = 120) {
