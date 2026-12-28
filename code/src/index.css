@@ -99,7 +99,7 @@ h3 { font-size: var(--text-title); line-height: 1.08; }
 .log ul { display: grid; gap: 4px; margin-top: 12px; max-width: 36em; color: var(--color-dim); }
 
 #resume { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding-block: clamp(80px, 9vw, 160px); }
-.imports { max-width: min(60%, 960px); display: grid; gap: 20px; font: 400 clamp(19px, 1.95vw, 34px)/1.5 var(--font-display); font-stretch: 75%; letter-spacing: -0.04em; color: var(--color-dim); }
+.imports { max-width: min(60%, 960px); display: grid; gap: 16px; font: 400 clamp(18px, 1.5vw, 27px)/1.5 var(--font-display); font-stretch: 75%; letter-spacing: -0.04em; color: var(--color-dim); }
 .imports p { padding-left: 2em; text-indent: -2em; }
 .imports b { font-weight: 400; color: var(--color-warm); }
 .imports i { font-style: normal; color: var(--color-cloud); }
@@ -139,8 +139,8 @@ textarea:focus { border-color: var(--color-warm); outline: 2px solid var(--color
   .log, .imports { max-width: none; }
   #experience { text-shadow: 0 0 12px var(--color-night), 0 0 4px var(--color-night); }
   #resume { padding-top: 48svh; }
-  .attention .col { position: relative; padding-block: 24px; }
-  .attention .col::before { content: ''; position: absolute; z-index: -1; inset: 0 calc(var(--gut) * -1); background: var(--color-night); }
+  .attention .col, .imports { position: relative; padding-block: 24px; }
+  .attention .col::before, .imports::before { content: ''; position: absolute; z-index: -1; inset: 0 calc(var(--gut) * -1); background: var(--color-night); }
   .log > li { grid-template-columns: minmax(0, 1fr); padding-left: 60px; }
   .log > li.side::after { left: 32px; }
   .log > li.side .when::before { width: 27px; }
