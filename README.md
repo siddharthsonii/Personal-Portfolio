@@ -1,18 +1,23 @@
 # Siddharth Soni, portfolio
 
-React 19, TypeScript, Vite, Tailwind CSS, React Three Fiber, Motion and Lenis.
+One scene runs behind the whole page: a lit doorway standing in water. Scrolling takes it from sunset, through night, to dawn.
+
+React 19, TypeScript, Vite, Tailwind CSS, Motion and a WebGL shader.
 
     npm install
     npm run dev      # local development
     npm run build    # type check and production build into dist
 
 - All text, projects, jobs and links: `src/content.ts`
-- Prompt answers: the `answers` list in `src/content.ts` (pre-written, no live model)
+- Page sections: `src/components/Sections.tsx`
+- The sky, water and doorway: `src/sky.frag.ts`; how it moves with scrolling: `src/components/Sky.tsx`
 - Project animations: `src/components/Demos.tsx`
-- The 3D keyboard: `src/components/KeyboardScene.tsx`
-- Colours and type: `src/index.css`
+- Colours and type: the `:root` block in `src/index.css`
 - Resume: replace `public/SiddharthSoni_Resume.pdf`, keeping the same file name
 
-## Lens site
+## Earlier sites
 
-The earlier camera-lens version is served at `/lens`. Its code and text live in `lens/src`, with its content in `lens/src/content.ts`.
+- `/keyboard`: the 3D keyboard version, in `keyboard/src`
+- `/lens`: the camera-lens version, in `lens/src`
+
+Each has its own `content.ts`, so a change of job or link needs making in each.

@@ -1,28 +1,14 @@
-import { ReactLenis } from 'lenis/react';
-import 'lenis/dist/lenis.css';
-import { MotionConfig, useReducedMotion } from 'motion/react';
-import { AiWork } from './components/AiWork';
-import { Career } from './components/Career';
-import { Closing } from './components/Closing';
-import { Hero } from './components/Hero';
-import { Nav } from './components/Nav';
-import { Tools } from './components/Tools';
-import { Work } from './components/Work';
+import { MotionConfig } from 'motion/react';
+import { Access, Contact, Experience, Hero, Resume, Work } from './components/Sections';
+import { Sky } from './components/Sky';
 
 export default function App() {
-  const calm = useReducedMotion();
   return (
     <MotionConfig reducedMotion="user">
-      {!calm && <ReactLenis root options={{ lerp: 0.11, anchors: true }} />}
-      <Nav />
-      <main className="overflow-x-clip">
-        <Hero />
-        <AiWork />
-        <Work />
-        <Career />
-        <Tools />
-        <Closing />
-      </main>
+      <Sky />
+      <Hero />
+      <main><Access /><Work /><Experience /><Resume /></main>
+      <Contact />
     </MotionConfig>
   );
 }
