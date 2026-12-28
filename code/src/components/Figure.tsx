@@ -3,14 +3,14 @@ import { figure, print } from '../figure.frag';
 
 /** What the figure is written in. Contact swaps it for the visitor's own words. */
 let words = figure, dirty = true;
-let mouth = 0;
-export const write = (text: string) => { mouth = 1; words = text.trim() || figure; dirty = true; dispatchEvent(new Event('figure')); };
+let typing = 0;
+export const write = (text: string) => { typing = 1; words = text.trim() || figure; dirty = true; dispatchEvent(new Event('figure')); };
 
 type Pose = { x: number; y: number; s: number; l: number };
 type Lamp = [number, number, number];
 const WARM: Lamp = [1, 0.36, 0.2], COOL: Lamp = [0.22, 0.42, 1];
-/* Where the eye sits on the head, and how far in the dive goes. */
-const EYE = [0.0545, 0.0455], DEEP = 190;
+/* The point between the eyes that the dive heads for, and how far in it goes. */
+const EYE = [0, 0.055], DEEP = 90;
 const smooth = (a: number, b: number, v: number) => { const t = Math.min(1, Math.max(0, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
 const MONO = '"Martian Mono Variable", monospace';
 
@@ -69,7 +69,7 @@ export function Figure() {
     };
     const near = () => { const y = scrollY + innerHeight / 2; return stops.find((s) => y < s.end) ?? stops[stops.length - 1]; };
 
-    let from = 0, to = 0, k = 1, now: Pose | null = null, last = 0, id = 0, deep = 0, arrive = 0, jaw = 0, blink = 0, nextBlink = 2, hit = 9, smile = 0.78, shades = 1, wearing = true;
+    let from = 0, to = 0, k = 1, now: Pose | null = null, last = 0, id = 0, deep = 0, arrive = 0, blink = 0, nextBlink = 2, hit = 9, cheer = 0, nextCheer = 5;
     const lampA: Lamp = [...WARM], lampB: Lamp = [...COOL], ring = [0, 0];
     const mouse = [-9999, -9999], look = [0, 0], face = [0, 0];
     const draw = (t: number, dt: number) => {
@@ -79,7 +79,7 @@ export function Figure() {
       now ??= { ...stop.pose };
       const goal = calm.matches || stop !== stops[0] ? 0 : Math.min(1, scrollY / dive);
       if (stop.form !== to && k >= 1) {
-        // Leaving or entering through the eye: cut in the dark, then let the next thing arrive.
+        // Leaving or entering through the visor: cut in the dark, then let the next thing arrive.
         if (deep > 0.6 || (stop === stops[0] && scrollY > dive * 0.6)) { from = to = stop.form; now = { ...stop.pose, s: stop.pose.s * 0.55, l: 0 }; deep = stop === stops[0] ? 1 : 0; }
         else { from = to; to = stop.form; k = 0; }
       }
@@ -92,19 +92,19 @@ export function Figure() {
       for (const i of [0, 1, 2]) { lampA[i] += (stop.lamps[0][i] - lampA[i]) * lit; lampB[i] += (stop.lamps[1][i] - lampB[i]) * lit; }
       if (dt === Infinity) arrive = 1; else {
         arrive = Math.min(1, arrive + dt / 1.8); hit += dt * 0.9;
-        mouth = Math.max(0, mouth - dt * 2.2); jaw += (mouth * (0.35 + 0.65 * Math.abs(Math.sin(t * 13))) - jaw) * Math.min(1, dt * 18);
+        typing = Math.max(0, typing - dt * 1.6);
         if (t > nextBlink || nextBlink - t > 8) { nextBlink = t + 2.2 + Math.random() * 3.5; blink = 1; }
         blink = Math.max(0, blink - dt * 6);
       }
       const hero = document.getElementById('top'); if (hero) { hero.style.setProperty('--dive', deep.toFixed(3)); (hero.firstElementChild as HTMLElement).style.visibility = deep > 0.3 ? 'hidden' : ''; }
-      const joy = !calm.matches && hit < 1 ? 0.95 : 0.78; smile += (joy - smile) * (dt === Infinity ? 1 : ease);
-      const wear = wearing && deep < 0.05 ? 1 : 0; shades = dt === Infinity ? wear : shades + (wear - shades) * (1 - Math.exp(-dt * 7));
-      const beat = calm.matches ? 0 : Math.abs(Math.sin(t * 2.6)) ** 6, nod = to === 0 && !calm.matches ? Math.sin(t * 5.2) * 0.035 : 0;
+      if (typing > 0.2 || hit < 1) cheer = 1.6; else if (t > nextCheer || nextCheer - t > 20) { nextCheer = t + 9; cheer = 1.4; }
+      cheer = deep > 0.02 ? 0 : Math.max(0, cheer - (dt === Infinity ? 0 : dt));
+      const beat = calm.matches ? 0 : Math.max(typing, Math.abs(Math.sin(t * 2.6)) ** 6), nod = to === 0 && !calm.matches ? Math.sin(t * 5.2) * 0.035 : 0;
       const facing = 1 - smooth(0, 0.45, deep), size = now.s * (DEEP / now.s) ** (deep ** 1.35), in_ = smooth(0.05, 0.6, deep), px = now.x * (1 - in_) - EYE[0] * size * in_, py = now.y * (1 - in_) - EYE[1] * size * in_;
       const human = to === 0, turn = human ? 0.26 - face[0] * 0.55 + Math.sin(t * 0.4) * 0.08 : Math.sin(t * 0.55) * 0.5 - face[0] * 0.4 - 0.2;
       gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.viewport(0, 0, cols * detail, rows * detail); gl.useProgram(one.p);
       const u = one.u; gl.uniform2f(u.R, cols * detail, rows * detail); gl.uniform2f(u.C, cw, ch); gl.uniform2f(u.V, turn * facing, (face[1] * 0.3 + Math.sin(t * 0.5) * 0.03 + nod) * facing);
-      gl.uniform3f(u.P, px, py, size); gl.uniform1f(u.T, scrollY / innerHeight * 1.6 + t * 0.25); gl.uniform3fv(u.X, lampA); gl.uniform3fv(u.Y, lampB); gl.uniform1f(u.J, jaw); gl.uniform1f(u.H, smile); gl.uniform1f(u.G, shades); gl.uniform1f(u.O, beat);
+      gl.uniform3f(u.P, px, py, size); gl.uniform1f(u.T, scrollY / innerHeight * 1.6 + t * 0.25); gl.uniform3fv(u.X, lampA); gl.uniform3fv(u.Y, lampB); gl.uniform1f(u.G, cheer > 0 ? 1 : 0); gl.uniform1f(u.O, beat);
       gl.uniform3f(u.E, face[0] * facing, -face[1] * facing, deep > 0.1 ? 0 : Math.sin(blink * Math.PI)); gl.uniform1f(u.A, from); gl.uniform1f(u.B, to); gl.uniform1f(u.K, k * k * (3 - 2 * k)); gl.uniform1f(u.L, now.l);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, cv.width, cv.height); gl.useProgram(two.p);
@@ -123,7 +123,7 @@ export function Figure() {
       if (calm.matches) { still(); addEventListener('scroll', still, { passive: true }); addEventListener('figure', still); } else id = requestAnimationFrame(frame);
     };
     const move = (e: PointerEvent) => { if (e.pointerType === 'touch') return; mouse[0] = e.clientX; mouse[1] = e.clientY; const at = innerWidth * 0.73; look[0] = Math.max(-1, Math.min(1, (e.clientX - at) / (innerWidth * 0.5))); look[1] = (e.clientY / innerHeight - 0.42) * 2; };
-    const tap = (e: PointerEvent) => { ring[0] = e.clientX; ring[1] = e.clientY; hit = 0; if (to === 0 && !(e.target as Element).closest?.('a,button,textarea,input,dialog')) { wearing = !wearing; } if (calm.matches) { hit = 9; still(); } };
+    const tap = (e: PointerEvent) => { ring[0] = e.clientX; ring[1] = e.clientY; hit = 0; if (calm.matches) { hit = 9; still(); } };
     const fit = () => { measure(); if (calm.matches) still(); };
     const watch = new ResizeObserver(fit); measure(); watch.observe(document.body); watch.observe(cv); start();
     document.fonts.load(`500 20px ${MONO}`).then(() => { dirty = true; if (calm.matches) still(); });

@@ -1,4 +1,4 @@
-/* Hallmark · v2.0.0 · theme: custom · idea: "a head sculpted from its own source code, which rearranges into each project" · vibe: "dark studio, two coloured lamps, printed letters" · axes: dark/mono/blue and coral · faces: Martian Mono over Host Grotesk · hero: the head, watching the pointer · job: hire */
+/* Hallmark · v2.0.0 · theme: custom · idea: "a robot sculpted from its own source code, which rearranges into each project" · vibe: "dark studio, two coloured lamps, printed letters" · axes: dark/mono/blue and coral · faces: Martian Mono over Host Grotesk · hero: the head, watching the pointer · job: hire */
 @import 'tailwindcss' source('.');
 @import '@fontsource-variable/martian-mono/standard.css';
 @import '@fontsource-variable/host-grotesk';

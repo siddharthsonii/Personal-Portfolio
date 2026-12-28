@@ -1,9 +1,9 @@
 /* A figure lit by two lamps, drawn at four pixels per character. The page then prints it in text, which starts out as this very file.
    A and B are the shapes to blend, K how far along. P is where it stands and its size, V which way it faces.
-   X and Y are the colours of the two lamps, E is where the eyes look and how shut they are, J how far the mouth is open,
-   H how wide the smile is, G how far the sunglasses have dropped, O the beat in the headphones. */
+   X and Y are the colours of the two lamps, E is where the eyes look and how shut they are,
+   G whether it is happy, O the beat in the headphones. */
 export const figure = `precision highp float;
-uniform vec2 R, V, C; uniform vec3 P, X, Y, E; uniform float A, B, K, T, L, J, H, G, O;
+uniform vec2 R, V, C; uniform vec3 P, X, Y, E; uniform float A, B, K, T, L, G, O;
 float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 mat2 rot(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}
 float smin(float a,float b,float k){float h=max(k-abs(a-b),0.)/k;return min(a,b)-h*h*k*.25;}
@@ -14,40 +14,22 @@ float box(vec3 p,vec3 b,float r){vec3 q=abs(p)-b+r;return length(max(q,0.))+min(
 float cyl(vec3 p,float r,float h,float e){vec2 d=vec2(length(p.xz)-r,abs(p.y)-h)+e;return min(max(d.x,d.y),0.)+length(max(d,0.))-e;}
 
 float phones(vec3 p){
-  vec3 q=vec3(abs(p.x),p.yz);float d=length(vec2(length(p.xy-vec2(0.,.2))-.77,max(abs(p.z+.08)-.05,0.)))-.045;
-  d=smax(d,.08-p.y,.03);vec3 c=q-vec3(.67,.0,-.08);
-  d=smin(d,cyl(c.yxz,.215,.085,.05),.03);return smax(d,-(length(vec2(length(c.yz)-.12,c.x-.095))-.028),.01);
+  vec3 q=vec3(abs(p.x),p.yz);
+  float d=length(vec2((length((p.xy-vec2(0.,.1))/vec2(.85,.8))-1.)*.8,max(abs(p.z+.05)-.07,0.)))-.05;
+  d=smax(d,.05-p.y,.03);vec3 c=q-vec3(.8,.06,-.05);
+  d=smin(d,cyl(c.yxz,.27,.1,.06),.04);return smax(d,-(length(vec2(length(c.yz)-.15,c.x-.11))-.03),.01);
 }
-float shades(vec3 p){
-  p.y-=(1.-G)*1.5;p.z+=(1.-G)*.2;vec3 q=vec3(abs(p.x),p.yz);
-  vec3 c=q-vec3(.215,.04,.655);c.z+=q.x*q.x*.55;c.x+=c.y*.12;
-  float d=box(c,vec3(.19,.118,.024),.022);
-  d=min(d,cap(q,vec3(0.,.09,.665),vec3(.08,.095,.655),.02,.02));
-  return min(d,cap(q,vec3(.38,.1,.56),vec3(.63,.07,-.05),.022,.018));
-}
+/* The visor's outline, seen from the front: below zero is glass. */
+float visor(vec2 p){vec2 q=abs(p-vec2(0.,.07))-vec2(.59,.4)+.3;return length(max(q,0.))+min(max(q.x,q.y),0.)-.3;}
 float head(vec3 p){
-  p.y-=.12;vec3 q=vec3(abs(p.x),p.yz),m=q;m.y-=H*(q.x*q.x*2.4-.006)*(1.+p.x*2.2);m.x*=1.-H*.12;m.z+=H*q.x*q.x*.5;
-  float d=ell(p-vec3(0.,.3,-.14),vec3(.6,.62,.74));
-  d=smin(d,ell(p-vec3(0.,-.1,.1),vec3(.49,.66,.5)),.2);
-  d=smin(d,ell(p-vec3(0.,-.5,.2),vec3(.33,.27,.33)),.2);
-  d=smin(d,length(q-vec3(.31,-.12+H*.035,.37+H*.025))-.13-H*.012,.17);
-  d=smin(d,cap(q,vec3(.09,.205+H*.02,.56),vec3(.33,.2,.44),.05,.042),.12);
-  d=smax(d,-(length(q-vec3(.205,.055,.68))-.125),.14);
-  d=smin(d,length(q-vec3(.2,.045,.475))-.105,.012);
-  d=smin(d,cap(q,vec3(.1,.115,.56),vec3(.3,.105,.5),.022,.022),.04);
-  d=smin(d,cap(p,vec3(0.,.17,.56),vec3(0.,-.16,.75),.04,.072),.07);
-  d=smin(d,length(q-vec3(.075,-.185,.645))-.05,.05);
-  d=smin(d,ell(p-vec3(0.,-.4,.5),vec3(.2,.13,.13)),.1);
-  d=smin(d,ell(m-vec3(0.,-.352,.615),vec3(.145,.036,.07)),.035);
-  d=smin(d,ell(m-vec3(0.,-.436,.605),vec3(.12,.046,.07)),.035);
-  d=smax(d,-cap(m,vec3(0.,-.391-J*.03,.69),vec3(.15-J*.05,-.392-J*.015,.61),.008+J*.04,.007+J*.015),.018);
-  d=smin(d,length(p-vec3(0.,-.64,.46))-.1,.14);
-  float ear=ell(q-vec3(.6,.02,-.1),vec3(.06,.18,.12));ear=smax(ear,-ell(q-vec3(.66,.03,-.06),vec3(.05,.11,.07)),.04);
-  d=smin(d,ear,.05);
-  d=smin(d,cap(p,vec3(0.,-.4,-.2),vec3(0.,-1.35,-.3),.3,.3),.16);
-  d=smin(d,ell(p-vec3(0.,-1.62,-.3),vec3(1.15,.42,.42)),.3);
-  d=min(d,phones(p));if(G>.01)d=min(d,shades(p));
-  return d;
+  p.y-=.12;
+  float d=box(p-vec3(0.,.08,-.04),vec3(.77,.69,.68),.54),v=visor(p.xy);
+  if(p.z>0.)d+=.03*smoothstep(.035,0.,abs(v))-.012*smoothstep(.0,-.05,v);
+  d=min(d,phones(p));
+  d=min(d,cap(p,vec3(0.,-.5,-.06),vec3(0.,-.95,-.06),.24,.24));
+  d=min(d,length(vec2(length(p.xz-vec2(0.,-.06))-.29,p.y+.76))-.075);
+  float body=ell(p-vec3(0.,-1.5,-.1),vec3(.98,.68,.52));
+  return smin(d,body,.06);
 }
 float key(vec3 p){
   p.xy=rot(-.62)*p.xy;vec3 q=p-vec3(0.,.5,0.);
@@ -142,28 +124,26 @@ void main(){
     col*=ao;col=pow(col,vec3(1.35))*1.25;
     solid=1.;if(A>8.5)col=col*1.5+X*.1;
     if(A+B<.5){
-      vec3 o=q-vec3(0.,.12,0.);
-      // A soft light from the front keeps the mouth and eyes from falling into shadow.
-      col+=(mix(X,Y,smoothstep(.2,-.2,o.x))*.3+.03)*max(n.z,0.)*(.45+.55*ao);
+      vec3 o=q-vec3(0.,.12,0.);float v=visor(o.xy);
+      col+=(mix(X,Y,smoothstep(.2,-.2,o.x))*.22+.03)*max(n.z,0.)*ao;
       if(phones(o)<.008){
-        float ring=length(vec2(length(o.yz-vec2(0.,-.08))-.12,abs(o.x)-.765));
-        col=col*.55+vec3(.03,.035,.06)+(o.x>0.?X:Y)*(smoothstep(.06,.02,ring)*(.7+O*.9)+smoothstep(.7,.77,abs(o.x))*(.15+O*.35)*step(o.y,.26));
-      }
-      if(G>.01&&shades(o)<.008){
-        vec3 g=o;g.y-=(1.-G)*1.5;vec2 e=vec2(g.x-sign(g.x)*.215,g.y-.04);
-        float edge=max(abs(e.x+sign(g.x)*e.y*.12)/.19,abs(e.y)/.118),slash=e.x+e.y*.9-sin(T*1.7)*.12;
-        vec3 tint=mix(mix(Y,X,smoothstep(-.3,.3,g.x)),vec3(1.),.45);
-        col=vec3(.004)+tint*(.9*smoothstep(.034,.022,abs(slash))+.6*smoothstep(.014,.006,abs(slash-.07)));
-        if(edge>.8||g.z<.5)col=vec3(1.,.97,.93)*(edge>.8&&g.z>.5?.95:.5);
-      }float side=sign(o.x);vec3 w=o-vec3(.2*side,.045,.475);
-      if(length(w)<.1105&&w.z>.03){
-        vec2 g=w.xy-vec2(E.x*.03,.004+E.y*.022);float r=length(g),lid=.037+E.y*.01-w.x*w.x*2.6-E.z*.1,low=-.047+H*.012+w.x*w.x*2.2+E.z*.012;vec3 skin=col;
-        float ray=.75+.25*sin(atan(g.y,g.x)*26.);
-        col=mix(mix(skin,vec3(.66,.67,.72)*(.42+a*.4+b*.35),.75),mix(Y,vec3(.75,.95,1.),.5)*1.15*ray*(.55+.45*smoothstep(.062,.04,r)),smoothstep(.062,.057,r));
-        col=mix(col,vec3(0.),smoothstep(.025,.0235,r));
-        col+=vec3(1.)*smoothstep(.0085,.006,length(g-vec2(.017,.019)))*smoothstep(60.,12.,P.z);
-        col*=.45+.55*smoothstep(0.,.016,lid-w.y);
-        if(w.y>lid||w.y<low)col=skin*(.3+.6*smoothstep(0.,.012,max(w.y-lid,low-w.y)));
+        float ring=length(vec2(length(o.yz-vec2(.06,-.05))-.15,abs(o.x)-.91));
+        col=col*.6+vec3(.03,.035,.06)+(o.x>0.?X:Y)*(smoothstep(.02,.07,.09-ring)*(.7+O*.9)+smoothstep(.84,.9,abs(o.x))*(.12+O*.35));
+      }else if(o.z>.2&&v<-.012){
+        // The glass: nearly black, with the lamps along its edge and a soft sweep of light.
+        float far=smoothstep(12.,4.,P.z),sweep=o.x+o.y*.8-.36;
+        col=(o.x>0.?X:Y)*(.5*smoothstep(-.09,-.012,v)*far+.12*smoothstep(.09,.05,abs(sweep))*far)+vec3(.004);
+        // The eyes: two soft bars that look around and blink, or curl up when happy.
+        vec2 g=vec2(abs(o.x-E.x*.09)-.215,o.y-.1-E.y*.07);
+        float open=.15*(1.-E.z*.86);vec2 h=abs(g)-vec2(.078,open)+min(.078,open);
+        float bar=length(max(h,0.))+min(max(h.x,h.y),0.)-min(.078,open);
+        vec2 u=g+vec2(0.,.055);float curl=u.y>0.?abs(length(u)-.105)-.044:length(vec2(abs(u.x)-.105,u.y))-.044;
+        float eye=G>.5?curl:bar;
+        vec3 light=mix(vec3(.55,.9,1.),mix(Y,X,smoothstep(-.3,.3,o.x)),.12);
+        col+=light*(2.1*smoothstep(.012,-.012,eye)+.3*exp(-max(eye,0.)*17.)*far);
+        // A small smile, only when happy.
+        vec2 m=vec2(o.x-E.x*.09,o.y+.13-E.y*.07);float grin=m.y<0.?abs(length(m)-.08)-.027:length(vec2(abs(m.x)-.08,m.y))-.027;
+        col+=light*2.*smoothstep(.01,-.01,grin)*step(.5,G);
       }
       float low=smoothstep(-1.12,-.5,p.y*2.6);if(seed>low*1.1+.02){col*=.12;solid=.3;}
     }

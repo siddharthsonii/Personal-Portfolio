@@ -16,7 +16,7 @@ export function Hero() {
         <p className="lead">Full stack AI engineer in Bengaluru, building <span className="nb">sign-in</span> and access at Aquera Labs.</p>
         <p className="actions"><a className="btn solid" href="#work">See my work</a><a className="btn" href="#contact">Rewrite the head</a></p>
       </div>
-      <p className="caption">Printed in his own source code. Click to lift his shades.</p>
+      <p className="caption">Printed in its own source code. Click it.</p>
       </div>
     </header>
   );

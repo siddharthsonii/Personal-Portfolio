@@ -23,4 +23,4 @@ The dusk version is served at `/door`: one scene of a lit doorway in water that 
 
 ## Code site
 
-The dark version is served at `/code`: a head sculpted in WebGL and printed in its own source code, which turns into a new object for each project. Its text lives in `code/src/content.ts`, its sections in `code/src/components/Sections.tsx`, and its shapes in `code/src/figure.frag.ts`.
+The dark version is served at `/code`: a small robot sculpted in WebGL and printed in its own source code, which turns into a new object for each project. Its text lives in `code/src/content.ts`, its sections in `code/src/components/Sections.tsx`, and its shapes in `code/src/figure.frag.ts`.
