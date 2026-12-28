@@ -132,8 +132,8 @@ h3 { font-size: var(--text-title); line-height: 1.08; letter-spacing: -0.01em; }
 .years ol ul { display: grid; gap: 8px; margin-top: 20px; max-width: 32em; }
 .tools-head { margin-top: clamp(120px, 14vw, 240px); }
 .tools { margin-top: clamp(32px, 4vw, 64px); display: grid; gap: 24px; }
-.tools div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 8fr); gap: 4px 32px; align-items: baseline; }
-.tools dd { font: 400 clamp(28px, 3.5vw, 56px)/1.16 var(--font-display); text-wrap: pretty; }
+.tools div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 8fr); gap: 4px 32px; align-items: baseline; }
+.tools dd { font: 400 clamp(26px, 2.8vw, 46px)/1.2 var(--font-display); text-wrap: pretty; }
 
 .resume { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; gap: clamp(24px, 5vw, 96px); padding-top: clamp(140px, 16vw, 260px); padding-bottom: 110svh; }
 .drawer { --hairline-plate: var(--color-night); --hairline-hi: var(--color-lamp); --hairline-edge: var(--color-cloud); --hairline-mid: var(--color-haze); --hairline-lo: var(--color-line); --hairline-stroke: 1.3; }

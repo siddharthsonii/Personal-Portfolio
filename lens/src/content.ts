@@ -28,13 +28,13 @@ export const projects: Project[] = [
 
 export type Job = { place: string; role: string; when: string; where: string; text: string; points: string[] };
 export const jobs: Job[] = [
-  { place: 'Aquera Labs', role: 'Member of Technical Staff (MTS-3)', when: 'March 2026 to now', where: 'Bengaluru', text: 'Full-stack and AI work on a platform that manages who can access what across a company.',
+  { place: 'Aquera Labs', role: 'Member of Technical Staff 3 (MTS-3)', when: 'March 2026 to now', where: 'Bengaluru', text: 'Full-stack and AI work on a platform that manages who can access what across a company.',
     points: ['Reworked the application around the Model Context Protocol, so AI-assisted workflows can use its data', 'Built SSO and OAuth sign-in for employees, partners and contractors', 'Designed SCIM endpoints that create, update and remove user accounts automatically', 'Built an access graph showing how people, roles and resources connect', 'Added a TypeScript layer and modernised the frontend with help from Claude tools'] },
-  { place: 'Kabia Travels', role: 'Software Development Engineer 1', when: 'June 2024 to Feb 2026', where: 'Remote', text: 'Led a travel booking platform end to end.',
+  { place: 'Kabia Travels', role: 'Software Development Engineer 1 (SDE-1)', when: 'June 2024 to Feb 2026', where: 'Remote', text: 'Led a travel booking platform end to end.',
     points: ['Owned the frontend, backend, API integrations and production releases', 'Ran production on AWS EC2 and RDS, including environments and domain setup', 'Set up CI/CD pipelines that cut manual release work', 'Used Redis for caching and real-time communication, to keep responses quick under heavier traffic'] },
   { place: 'Cedcoss Technologies', role: 'Software Developer', when: 'June 2021 to Oct 2023', where: 'Lucknow', text: 'Built and modernised backend systems, and led a team of three developers.',
     points: ['Scaled the Fooddesk platform to more than 10,000 users, adding allergen data and digital recipes', 'Cut API response time by 30% through profiling, faster queries and Redis caching', 'Modernised services in PHP, CodeIgniter and Node.js, with React for the interface', 'Deployed and maintained services on AWS EC2 and S3'] },
-  { place: 'Croblaze', role: 'Web Developer, intern', when: 'Feb to Sep 2020', where: 'Greater Noida', text: 'Built responsive product and navigation pages for an online fruit and vegetable delivery service.', points: [] },
+  { place: 'Croblaze', role: 'Web Developer, Intern', when: 'Feb to Sep 2020', where: 'Greater Noida', text: 'Built responsive product and navigation pages for an online fruit and vegetable delivery service.', points: [] },
 ];
 export const study = [['B.Tech in Computer Science', 'IEC College of Engineering and Technology, 2017 to 2021']];
 
@@ -47,9 +47,14 @@ export const lessons = [
   { name: 'Cloud', text: 'Running, storing and scaling it all as separate services.', with: 'AWS EC2, S3, Lambda' },
 ];
 
+/* The skills summary from the résumé, group by group. */
 export const tools: [string, string[]][] = [
-  ['Build', ['TypeScript', 'JavaScript', 'React', 'Angular', 'Node.js', 'Express', 'PHP', 'GraphQL']],
-  ['Security', ['OAuth 2.0', 'SSO', 'SCIM', 'JWT', 'IAM']],
-  ['Data and cloud', ['PostgreSQL', 'MySQL', 'MongoDB', 'Neptune', 'Redis', 'Kafka', 'Elasticsearch', 'AWS', 'Docker', 'CI/CD']],
-  ['AI', ['Model Context Protocol', 'AI agents', 'Claude Code', 'OpenAI Codex']],
+  ['Languages', ['HTML', 'CSS', 'JavaScript', 'TypeScript', 'PHP']],
+  ['Frameworks', ['React.js', 'Node.js', 'Express.js', 'CodeIgniter 3']],
+  ['Databases', ['SQL (MySQL, PostgreSQL)', 'NoSQL (MongoDB, Redis)', 'Graph (Neptune)']],
+  ['Tools & technologies', ['Git', 'Bitbucket', 'CI/CD', 'Docker', 'Kafka', 'Elasticsearch', 'Linux', 'Postman']],
+  ['Cloud & architecture', ['AWS', 'EC2', 'Serverless', 'Lambda', 'RDS', 'S3', 'ECS', 'EBS', 'CloudWatch', 'SNS', 'SQS', 'Secrets Manager']],
+  ['Authentication & identity', ['OAuth 2.0', 'Single Sign-On (SSO)', 'JWT', 'IAM']],
+  ['Architectural concepts', ['RESTful APIs', 'GraphQL', 'Microservices Architecture', 'Data Structures and Algorithms']],
+  ['AI & developer tools', ['Claude', 'Claude Code (CLI)', 'ChatGPT', 'OpenAI Codex', 'AI Agents', 'Model Context Protocol (MCP)', 'MCPJam']],
 ];

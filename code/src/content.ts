@@ -41,7 +41,7 @@ export const projects: Project[] = [
 /* Newest first. `side` puts study on its own branch. */
 export type Job = { side?: boolean; place: string; role: string; when: string; points: string[] };
 export const jobs: Job[] = [
-  { place: 'Aquera Labs', role: 'Member of Technical Staff (MTS-3), Bengaluru', when: 'March 2026 to now', points: ['Full-stack and AI work on a platform that manages who can access what', 'Added a TypeScript layer and modernised the Angular frontend', 'Tuned Claude Code and MCP workflows to spend fewer tokens'] },
+  { place: 'Aquera Labs', role: 'Member of Technical Staff 3 (MTS-3), Bengaluru', when: 'March 2026 to now', points: ['Full-stack and AI work on a platform that manages who can access what', 'Added a TypeScript layer and modernised the Angular frontend', 'Tuned Claude Code and MCP workflows to spend fewer tokens'] },
   { place: 'Kabia Travels', role: 'Software Development Engineer 1 (SDE-1), Remote', when: 'June 2024 to Feb 2026', points: ['Led a travel booking platform from first screen to release', 'Ran production on AWS EC2 and RDS, with Redis for speed', 'Set up CI/CD pipelines that cut manual release work'] },
   { side: true, place: 'Airtribe', role: 'Backend Engineering Certification, Bengaluru', when: 'Oct 2023 to Apr 2024', points: ['REST APIs, data modelling, Docker and AWS, practised on real projects'] },
   { place: 'Cedcoss', role: 'Software Developer, Lucknow', when: 'June 2021 to Oct 2023', points: ['Led a team of three developers', 'Cut API response time by 30%', 'Scaled Fooddesk to more than 10,000 users'] },

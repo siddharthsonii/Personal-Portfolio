@@ -51,22 +51,26 @@ export const aiWork: { title: string; text: string; run: [string, string][] }[] 
 /* Career as a git graph, newest first. `side` entries sit on a branch that merges back. */
 export type Commit = { place: string; role: string; when: string; text: string; points?: string[]; side?: string; head?: boolean };
 export const commits: Commit[] = [
-  { place: 'Aquera Labs', head: true, role: 'Member of Technical Staff (MTS-3)', when: 'March 2026 to now', text: 'Full-stack and AI work on a platform that manages who can access what across a company.',
+  { place: 'Aquera Labs', head: true, role: 'Member of Technical Staff 3 (MTS-3)', when: 'March 2026 to now', text: 'Full-stack and AI work on a platform that manages who can access what across a company.',
     points: ['Reworked the application around the Model Context Protocol', 'Built SSO and OAuth sign-in for employees, partners and contractors', 'Designed SCIM endpoints that manage user accounts automatically', 'Built an access graph of how people, roles and resources connect'] },
-  { place: 'Kabia Travels', role: 'Software Development Engineer 1', when: 'June 2024 to Feb 2026', text: 'Led a travel booking platform end to end.',
+  { place: 'Kabia Travels', role: 'Software Development Engineer 1 (SDE-1), Remote', when: 'June 2024 to Feb 2026', text: 'Led a travel booking platform end to end.',
     points: ['Owned the frontend, backend, API integrations and releases', 'Ran production on AWS EC2 and RDS', 'Set up CI/CD pipelines that cut manual release work', 'Used Redis for caching and real-time communication'] },
-  { place: 'Airtribe', side: 'backend-engineering', role: 'Backend Engineering Certification', when: 'Oct 2023 to Apr 2024', text: 'Learned to follow a request all the way through a backend, and practised on real-world projects.',
+  { place: 'Airtribe', side: 'backend-engineering', role: 'Backend Engineering Certification, Bengaluru', when: 'Oct 2023 to Apr 2024', text: 'Learned to follow a request all the way through a backend, and practised on real-world projects.',
     points: ['Designing REST APIs with Node.js and Express', 'Modelling data in MongoDB and SQL, with Redis in front', 'Packaging services with Docker', 'Running them on AWS with EC2, S3 and Lambda'] },
   { place: 'Cedcoss Technologies', role: 'Software Developer', when: 'June 2021 to Oct 2023', text: 'Built and modernised backend systems, and led a team of three developers.',
     points: ['Scaled the Fooddesk platform to more than 10,000 users', 'Cut API response time by 30% with profiling, faster queries and caching', 'Modernised services in PHP, CodeIgniter and Node.js, with React in front'] },
-  { place: 'Croblaze', side: 'internship', role: 'Web Developer, intern', when: 'Feb to Sep 2020', text: 'Built responsive product and navigation pages for an online fruit and vegetable delivery service.' },
+  { place: 'Croblaze', side: 'internship', role: 'Web Developer, Intern', when: 'Feb to Sep 2020', text: 'Built responsive product and navigation pages for an online fruit and vegetable delivery service.' },
   { place: 'IEC College', role: 'B.Tech in Computer Science', when: '2017 to 2021', text: 'IEC College of Engineering and Technology, Greater Noida. Where it all started.' },
 ];
 
+/* The skills summary from the résumé, group by group. */
 export const tools: [string, string[]][] = [
-  ['Code', ['TypeScript', 'JavaScript', 'React', 'Angular', 'Node.js', 'Express', 'PHP', 'GraphQL']],
-  ['Security', ['OAuth 2.0', 'SSO', 'SCIM', 'JWT', 'IAM']],
-  ['Data', ['PostgreSQL', 'MySQL', 'MongoDB', 'Neptune', 'Redis', 'Kafka', 'Elasticsearch']],
-  ['Cloud', ['AWS EC2', 'Lambda', 'S3', 'RDS', 'ECS', 'SQS', 'Docker', 'CI/CD', 'Linux']],
-  ['AI', ['MCP', 'AI agents', 'Claude Code', 'OpenAI Codex']],
+  ['Languages', ['HTML', 'CSS', 'JavaScript', 'TypeScript', 'PHP']],
+  ['Frameworks', ['React.js', 'Node.js', 'Express.js', 'CodeIgniter 3']],
+  ['Databases', ['SQL (MySQL, PostgreSQL)', 'NoSQL (MongoDB, Redis)', 'Graph (Neptune)']],
+  ['Tools & technologies', ['Git', 'Bitbucket', 'CI/CD', 'Docker', 'Kafka', 'Elasticsearch', 'Linux', 'Postman']],
+  ['Cloud & architecture', ['AWS', 'EC2', 'Serverless', 'Lambda', 'RDS', 'S3', 'ECS', 'EBS', 'CloudWatch', 'SNS', 'SQS', 'Secrets Manager']],
+  ['Authentication & identity', ['OAuth 2.0', 'Single Sign-On (SSO)', 'JWT', 'IAM']],
+  ['Architectural concepts', ['RESTful APIs', 'GraphQL', 'Microservices Architecture', 'Data Structures and Algorithms']],
+  ['AI & developer tools', ['Claude', 'Claude Code (CLI)', 'ChatGPT', 'OpenAI Codex', 'AI Agents', 'Model Context Protocol (MCP)', 'MCPJam']],
 ];
