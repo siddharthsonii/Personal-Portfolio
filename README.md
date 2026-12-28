@@ -20,3 +20,7 @@ The earlier camera-lens version is served at `/lens`. Its code and text live in 
 ## Door site
 
 The dusk version is served at `/door`: one scene of a lit doorway in water that moves from sunset, through night, to dawn. Its text lives in `door/src/content.ts`, its sections in `door/src/components/Sections.tsx`, and its sky in `door/src/sky.frag.ts` and `door/src/components/Sky.tsx`.
+
+## Code site
+
+The dark version is served at `/code`: a head sculpted in WebGL and printed in its own source code, which turns into a new object for each project. Its text lives in `code/src/content.ts`, its sections in `code/src/components/Sections.tsx`, and its shapes in `code/src/figure.frag.ts`.
