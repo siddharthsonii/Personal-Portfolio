@@ -62,7 +62,9 @@ export function Figure() {
       const wide = w > 860, half = w / h / 2; dive = innerHeight * 1.25;
       stops = [...document.querySelectorAll<HTMLElement>('[data-form]')].map((el) => {
         const b = el.getBoundingClientRect(), form = +el.dataset.form!, big = el.dataset.big !== undefined;
-        const pose: Pose = form === 8 ? { x: wide ? half * 0.7 : half * 0.86, y: 0, s: wide ? 1.25 : 0.9, l: wide ? 1 : 0.3 } : form === 9 ? { x: wide ? half * 0.6 : half * 0.1, y: wide ? 0 : 0.27, s: wide ? Math.min(0.95, half) : 0.5, l: 1 } : wide ? { x: half * (big ? 0.46 : 0.5), y: big ? -0.05 : 0, s: Math.min(big ? 1.62 : 1.14, half * (big ? 1.75 : 1.25)), l: 1 } : { x: 0, y: big ? 0.16 : form === 1 ? 0.2 : 0.07, s: Math.min(half * 2.8, big ? 1 : 0.62), l: 1 };
+        // On small screens the closing robot fits its face in the space left above the heading at the very end of the page.
+        const room = 1 - (b.bottom - (el.querySelector('h2') ?? el).getBoundingClientRect().top) / h, peek = Math.max(0.2, Math.min(half * 2.8, 0.72, room * 2.1));
+        const pose: Pose = form === 8 ? { x: wide ? half * 0.7 : half * 0.86, y: 0, s: wide ? 1.25 : 0.9, l: wide ? 1 : 0.3 } : form === 9 ? { x: wide ? half * 0.6 : half * 0.1, y: wide ? 0 : 0.27, s: wide ? Math.min(0.95, half) : 0.5, l: 1 } : wide ? { x: half * (big ? 0.46 : 0.5), y: big ? -0.05 : 0, s: Math.min(big ? 1.62 : 1.14, half * (big ? 1.75 : 1.25)), l: 1 } : el.id === 'contact' ? { x: 0, y: 0.5 - room / 2 - peek * 0.05, s: peek, l: 1 } : { x: 0, y: big ? 0.16 : form === 1 ? 0.2 : 0.07, s: Math.min(half * 2.8, big ? 1 : 0.62), l: 1 };
         const lamps = el.dataset.lamps ? (JSON.parse(el.dataset.lamps) as [Lamp, Lamp]) : ([WARM, COOL] as [Lamp, Lamp]);
         return { top: b.top + scrollY, end: b.bottom + scrollY, form, pose, lamps };
       });
@@ -84,6 +86,7 @@ export function Figure() {
         else { from = to; to = stop.form; k = 0; }
       }
       k = Math.min(1, k + dt / 0.8);
+      if (k === 1) from = to;
       const ease = 1 - Math.exp(-dt * 4.5);
       for (const p of ['x', 'y', 's', 'l'] as const) now[p] += (stop.pose[p] - now[p]) * (dt === Infinity ? 1 : ease);
       face[0] += (look[0] - face[0]) * ease; face[1] += (look[1] - face[1]) * ease;

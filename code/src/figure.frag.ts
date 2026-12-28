@@ -112,7 +112,7 @@ void main(){
   mat2 ry=rot(V.x),rx=rot(V.y);
   ro.yz=rx*ro.yz;rd.yz=rx*rd.yz;ro.xz=ry*ro.xz;rd.xz=ry*rd.xz;
   float t=2.2,d=1.;bool hit=false;
-  if(dot(p,p)<1.6||A>7.5)for(int i=0;i<64;i++){d=map(ro+rd*t);if(d<.003){hit=true;break;}t+=d*.82;if(t>6.4)break;}
+  if(dot(p,p)<1.6||max(A,B)>7.5)for(int i=0;i<64;i++){d=map(ro+rd*t);if(d<.003){hit=true;break;}t+=d*.82;if(t>6.4)break;}
   if(hit){
     vec3 q=ro+rd*t;vec2 e=vec2(.006,-.006);
     vec3 n=normalize(e.xyy*map(q+e.xyy)+e.yyx*map(q+e.yyx)+e.yxy*map(q+e.yxy)+e.xxx*map(q+e.xxx));
@@ -122,8 +122,11 @@ void main(){
     float s=pow(max(dot(n,normalize(vec3(.4,.35,1.))),0.),18.),rim=pow(1.-max(n.z,0.),2.5);
     col=X*pow(a,1.25)*1.05+Y*pow(b,1.15)*1.05+vec3(1.,.93,.88)*s*.5+mix(Y,vec3(1.),.3)*rim*.22+vec3(.05,.06,.13);
     col*=ao;col=pow(col,vec3(1.35))*1.25;
-    solid=1.;if(A>8.5)col=col*1.5+X*.1;
-    if(A+B<.5){
+    solid=1.;col=mix(col,col*1.5+X*.1,mix(step(8.5,A),step(8.5,B),K));
+    // How much of the robot is here: its face fades in as another shape turns into it.
+    float robot=smoothstep(.45,1.,mix(step(A,.5),step(B,.5),K));
+    if(robot>0.){
+      vec3 bare=col;
       vec3 o=q-vec3(0.,.12,0.);float v=visor(o.xy);
       col+=(mix(X,Y,smoothstep(.2,-.2,o.x))*.22+.03)*max(n.z,0.)*ao;
       if(phones(o)<.008){
@@ -145,7 +148,8 @@ void main(){
         vec2 m=vec2(o.x-E.x*.09,o.y+.13-E.y*.07);float grin=m.y<0.?abs(length(m)-.08)-.027:length(vec2(abs(m.x)-.08,m.y))-.027;
         col+=light*2.*smoothstep(.01,-.01,grin)*step(.5,G);
       }
-      float low=smoothstep(-1.12,-.5,p.y*2.6);if(seed>low*1.1+.02){col*=.12;solid=.3;}
+      col=mix(bare,col,robot);
+      float low=smoothstep(-1.12,-.5,p.y*2.6);if(seed>mix(2.,low*1.1+.02,robot)){col*=.12;solid=.3;}
     }
     if(seed<busy*.55){col*=.12;solid=.3;}
   }
