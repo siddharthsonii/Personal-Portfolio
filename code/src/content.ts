@@ -25,15 +25,17 @@ export const heads: Record<string, { note: string; sees: Record<string, number> 
   'AI agents.': { note: 'Agents need permissions too: a short list of tools, and nothing else.', sees: { MCP: 1, who: 0.8, can: 0.6, 'sign-in': 0.4 } },
 };
 
+/* `lamps` are the two lights on each project, right then left, as red, green and blue from 0 to 1. */
+export type Lamps = [[number, number, number], [number, number, number]];
 /* `form` is the shape the figure takes beside each project. Shapes are drawn in figure.frag.ts. */
-export type Project = { title: string; text: string; stack: string; form: number; code?: string; live?: string };
+export type Project = { title: string; text: string; stack: string; form: number; lamps: Lamps; code?: string; live?: string };
 export const projects: Project[] = [
-  { title: 'Fooddesk', form: 2, stack: 'React, Node.js, PHP, MySQL, Redis, AWS', text: 'Allergen data and digital recipes for healthcare professionals. Built at Cedcoss for more than 10,000 users.' },
-  { title: 'AI code generator', form: 3, stack: 'Python, OpenAI', code: gh + 'AI-Code-Generator---AI-Agents', text: 'Describe an app in a sentence. The agent writes it, installs it and opens it in your browser.' },
-  { title: 'Persona Bot', form: 4, stack: 'Python, Flask, OpenAI', code: gh + 'Persona-Bot-UI', live: 'https://persona-bot-ui.onrender.com/', text: 'Tech answers in the style of the teachers Hitesh Choudhary and Piyush Garg.' },
-  { title: 'Cloud storage', form: 5, stack: 'Node.js, Express, AWS S3', code: gh + 'Amazon-S3-Simple-Cloud-Storage', text: 'An API to upload, organise and share files, with sign-in, permissions and tests.' },
-  { title: 'Real-time chat', form: 6, stack: 'React, Node.js, Socket.IO', code: gh + 'Real-Time-Chat-Application', text: 'Rooms and private messages that arrive the moment they are sent.' },
-  { title: 'News aggregator', form: 7, stack: 'Node.js, Express', code: gh + 'News-Aggregator-API', text: 'Pick topics once. The API gathers matching stories from several services.' },
+  { title: 'Fooddesk', form: 2, lamps: [[1, 0.6, 0.12], [0.08, 0.72, 0.36]], stack: 'React, Node.js, PHP, MySQL, Redis, AWS', text: 'Allergen data and digital recipes for healthcare professionals. Built at Cedcoss for more than 10,000 users.' },
+  { title: 'AI code generator', form: 3, lamps: [[1, 0.22, 0.55], [0.36, 0.28, 1]], stack: 'Python, OpenAI', code: gh + 'AI-Code-Generator---AI-Agents', text: 'Describe an app in a sentence. The agent writes it, installs it and opens it in your browser.' },
+  { title: 'Persona Bot', form: 4, lamps: [[1, 0.48, 0.1], [0.04, 0.62, 0.72]], stack: 'Python, Flask, OpenAI', code: gh + 'Persona-Bot-UI', live: 'https://persona-bot-ui.onrender.com/', text: 'Tech answers in the style of the teachers Hitesh Choudhary and Piyush Garg.' },
+  { title: 'Cloud storage', form: 5, lamps: [[0.62, 0.86, 1], [0.1, 0.32, 1]], stack: 'Node.js, Express, AWS S3', code: gh + 'Amazon-S3-Simple-Cloud-Storage', text: 'An API to upload, organise and share files, with sign-in, permissions and tests.' },
+  { title: 'Real-time chat', form: 6, lamps: [[0.72, 1, 0.22], [0.04, 0.52, 0.9]], stack: 'React, Node.js, Socket.IO', code: gh + 'Real-Time-Chat-Application', text: 'Rooms and private messages that arrive the moment they are sent.' },
+  { title: 'News aggregator', form: 7, lamps: [[1, 0.88, 0.7], [1, 0.14, 0.12]], stack: 'Node.js, Express', code: gh + 'News-Aggregator-API', text: 'Pick topics once. The API gathers matching stories from several services.' },
 ];
 
 /* Newest first. `side` puts study on its own branch. */

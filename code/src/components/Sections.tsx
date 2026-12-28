@@ -1,6 +1,6 @@
 import { Button } from '@astryxdesign/core/Button';
 import { Theme } from '@astryxdesign/core/theme';
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import { email, heads, jobs, links, projects, resumeDownload, sentence, tools } from '../content';
 import { theme } from '../theme';
 import { write } from './Figure';
@@ -9,13 +9,15 @@ import { ResumeViewer } from './ResumeViewer';
 export function Hero() {
   return (
     <header className="hero wrap" id="top" data-form="0" data-big="">
+      <div className="stage">
       <nav aria-label="Main"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#resume">Résumé</a><a href="#contact">Contact</a></nav>
       <div className="hero-copy">
         <h1>Siddharth <br />Soni</h1>
         <p className="lead">Full stack AI engineer in Bengaluru, building <span className="nb">sign-in</span> and access at Aquera Labs.</p>
         <p className="actions"><a className="btn solid" href="#work">See my work</a><a className="btn" href="#contact">Rewrite the head</a></p>
       </div>
-      <p className="caption">The head is printed in the source code that draws it.</p>
+      <p className="caption">The head is printed in the source code that draws it. Click it.</p>
+      </div>
     </header>
   );
 }
@@ -59,9 +61,9 @@ export function Work() {
     <section id="work">
       <h2 className="sr-only">Projects</h2>
       {projects.map((p) => (
-        <article key={p.title} className="project wrap" data-form={p.form}>
+        <article key={p.title} className="project wrap" data-form={p.form} data-lamps={JSON.stringify(p.lamps)} style={{ '--lamp': `rgb(${p.lamps[0].map((c) => c * 255).join(' ')})`, '--n': p.title.length, '--w': Math.max(...p.title.split(' ').map((w) => w.length)) } as CSSProperties}>
+          <h3>{p.title.split(' ').map((w, i) => <span key={w}>{i > 0 && ' '}<span className="nb">{w}</span></span>)}</h3>
           <div className="col">
-            <h3>{p.title}</h3>
             <p className="lead">{p.text}</p>
             <p className="stack">{p.stack}</p>
             {(p.live || p.code) && <p className="actions">
@@ -78,7 +80,7 @@ export function Work() {
 /** A career drawn as a git history: work on the main line, study on a branch that merges in. */
 export function Experience() {
   return (
-    <section id="experience" className="wrap" data-form="-1">
+    <section id="experience" className="wrap" data-form="8">
       <h2><span className="dim">git log</span> <br />my career</h2>
       <ol className="log">
         {jobs.map((j, i) => (
@@ -99,7 +101,7 @@ export function Experience() {
 export function Tools() {
   const [reading, setReading] = useState(false);
   return (
-    <section id="resume" className="wrap" data-form="-1">
+    <section id="resume" className="wrap" data-form="9">
       <h2 className="sr-only">Tools and résumé</h2>
       <div className="imports">
         {tools.map(([names, from]) => <p key={from}><b>import</b> {'{ '}{names.map((n, i) => <span key={n}><i>{n}</i>{i < names.length - 1 && ', '}</span>)}{' }'} <b>from</b> <em>'{from}'</em></p>)}
