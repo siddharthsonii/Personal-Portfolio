@@ -13,7 +13,7 @@ export function Learning() {
   return (
     <section id="learning" className="px-gut pt-[20svh]">
       <h2 aria-label="Learned at Airtribe" className="huge pb-6 text-[clamp(44px,9vw,156px)]"><span className="flex flex-wrap gap-x-[.24em]"><Rise text="Learned at" onView /><Rise text="Airtribe" onView delay={0.15} /></span></h2>
-      <p className="max-w-[38em] pb-14 text-[clamp(18px,1.6vw,22px)] leading-snug">Backend Engineering Certification, October 2023 to April 2024. I learned to follow a request all the way through a system, and practised each step on real-world projects.</p>
+      <p className="max-w-[38em] pb-14 text-[clamp(18px,1.6vw,22px)] leading-snug">Backend Engineering Certification, Bengaluru, October 2023 to April 2024. I learned to follow a request all the way through a system, and practised each step on real-world projects.</p>
       <ol ref={ref} className="relative grid gap-9 max-md:pl-9 md:grid-cols-5 md:gap-6">
         <span className="absolute bg-white/25 max-md:inset-y-2 max-md:left-[7px] max-md:w-px md:inset-x-0 md:top-[7px] md:h-px" />
         {run && <>
