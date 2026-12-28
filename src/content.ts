@@ -3,7 +3,7 @@ const gh = 'https://github.com/siddharthsonii/';
 
 export const email = 'siddharth.soni588@gmail.com';
 export const title = 'Full Stack AI Engineer';
-export const resume = import.meta.env.VITE_RESUME_URL ?? 'SiddharthSoni_Resume.pdf';
+export const resume = import.meta.env.VITE_RESUME_URL ?? '../SiddharthSoni_Resume.pdf';
 export const resumeDownload = import.meta.env.VITE_RESUME_DOWNLOAD_URL ?? resume;
 
 export const links = [
