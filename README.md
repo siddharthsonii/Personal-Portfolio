@@ -1,23 +1,22 @@
 # Siddharth Soni, portfolio
 
-One scene runs behind the whole page: a lit doorway standing in water. Scrolling takes it from sunset, through night, to dawn.
-
-React 19, TypeScript, Vite, Tailwind CSS, Motion and a WebGL shader.
+React 19, TypeScript, Vite, Tailwind CSS, React Three Fiber, Motion and Lenis.
 
     npm install
     npm run dev      # local development
     npm run build    # type check and production build into dist
 
 - All text, projects, jobs and links: `src/content.ts`
-- Page sections: `src/components/Sections.tsx`
-- The sky, water and doorway: `src/sky.frag.ts`; how it moves with scrolling: `src/components/Sky.tsx`
+- Prompt answers: the `answers` list in `src/content.ts` (pre-written, no live model)
 - Project animations: `src/components/Demos.tsx`
-- Colours and type: the `:root` block in `src/index.css`
+- The 3D keyboard: `src/components/KeyboardScene.tsx`
+- Colours and type: `src/index.css`
 - Resume: replace `public/SiddharthSoni_Resume.pdf`, keeping the same file name
 
-## Earlier sites
+## Lens site
 
-- `/keyboard`: the 3D keyboard version, in `keyboard/src`
-- `/lens`: the camera-lens version, in `lens/src`
+The earlier camera-lens version is served at `/lens`. Its code and text live in `lens/src`, with its content in `lens/src/content.ts`.
 
-Each has its own `content.ts`, so a change of job or link needs making in each.
+## Door site
+
+The dusk version is served at `/door`: one scene of a lit doorway in water that moves from sunset, through night, to dawn. Its text lives in `door/src/content.ts`, its sections in `door/src/components/Sections.tsx`, and its sky in `door/src/sky.frag.ts` and `door/src/components/Sky.tsx`.
