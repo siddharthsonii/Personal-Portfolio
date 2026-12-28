@@ -69,7 +69,7 @@ export function Figure() {
     };
     const near = () => { const y = scrollY + innerHeight / 2; return stops.find((s) => y < s.end) ?? stops[stops.length - 1]; };
 
-    let from = 0, to = 0, k = 1, now: Pose | null = null, last = 0, id = 0, deep = 0, arrive = 0, jaw = 0, blink = 0, nextBlink = 2, hit = 9, smile = 0.75, shades = 0, wearing = false, wait = 5;
+    let from = 0, to = 0, k = 1, now: Pose | null = null, last = 0, id = 0, deep = 0, arrive = 0, jaw = 0, blink = 0, nextBlink = 2, hit = 9, smile = 0.78, shades = 1, wearing = true;
     const lampA: Lamp = [...WARM], lampB: Lamp = [...COOL], ring = [0, 0];
     const mouse = [-9999, -9999], look = [0, 0], face = [0, 0];
     const draw = (t: number, dt: number) => {
@@ -92,14 +92,12 @@ export function Figure() {
       for (const i of [0, 1, 2]) { lampA[i] += (stop.lamps[0][i] - lampA[i]) * lit; lampB[i] += (stop.lamps[1][i] - lampB[i]) * lit; }
       if (dt === Infinity) arrive = 1; else {
         arrive = Math.min(1, arrive + dt / 1.8); hit += dt * 0.9;
-        // Left alone at the top of the page, he puts his shades on.
-        if (wait > 0 && to === 0 && deep < 0.05 && (wait -= dt) <= 0) wearing = true;
         mouth = Math.max(0, mouth - dt * 2.2); jaw += (mouth * (0.35 + 0.65 * Math.abs(Math.sin(t * 13))) - jaw) * Math.min(1, dt * 18);
         if (t > nextBlink || nextBlink - t > 8) { nextBlink = t + 2.2 + Math.random() * 3.5; blink = 1; }
         blink = Math.max(0, blink - dt * 6);
       }
       const hero = document.getElementById('top'); if (hero) { hero.style.setProperty('--dive', deep.toFixed(3)); (hero.firstElementChild as HTMLElement).style.visibility = deep > 0.3 ? 'hidden' : ''; }
-      const joy = calm.matches ? 0.8 : hit < 1 || shades > 0.4 ? 1 : 0.75; smile += (joy - smile) * (dt === Infinity ? 1 : ease);
+      const joy = !calm.matches && hit < 1 ? 0.95 : 0.78; smile += (joy - smile) * (dt === Infinity ? 1 : ease);
       const wear = wearing && deep < 0.05 ? 1 : 0; shades = dt === Infinity ? wear : shades + (wear - shades) * (1 - Math.exp(-dt * 7));
       const beat = calm.matches ? 0 : Math.abs(Math.sin(t * 2.6)) ** 6, nod = to === 0 && !calm.matches ? Math.sin(t * 5.2) * 0.035 : 0;
       const facing = 1 - smooth(0, 0.45, deep), size = now.s * (DEEP / now.s) ** (deep ** 1.35), in_ = smooth(0.05, 0.6, deep), px = now.x * (1 - in_) - EYE[0] * size * in_, py = now.y * (1 - in_) - EYE[1] * size * in_;
@@ -125,7 +123,7 @@ export function Figure() {
       if (calm.matches) { still(); addEventListener('scroll', still, { passive: true }); addEventListener('figure', still); } else id = requestAnimationFrame(frame);
     };
     const move = (e: PointerEvent) => { if (e.pointerType === 'touch') return; mouse[0] = e.clientX; mouse[1] = e.clientY; const at = innerWidth * 0.73; look[0] = Math.max(-1, Math.min(1, (e.clientX - at) / (innerWidth * 0.5))); look[1] = (e.clientY / innerHeight - 0.42) * 2; };
-    const tap = (e: PointerEvent) => { ring[0] = e.clientX; ring[1] = e.clientY; hit = 0; if (to === 0 && !(e.target as Element).closest?.('a,button,textarea,input,dialog')) { wearing = !wearing; wait = 0; } if (calm.matches) { hit = 9; still(); } };
+    const tap = (e: PointerEvent) => { ring[0] = e.clientX; ring[1] = e.clientY; hit = 0; if (to === 0 && !(e.target as Element).closest?.('a,button,textarea,input,dialog')) { wearing = !wearing; } if (calm.matches) { hit = 9; still(); } };
     const fit = () => { measure(); if (calm.matches) still(); };
     const watch = new ResizeObserver(fit); measure(); watch.observe(document.body); watch.observe(cv); start();
     document.fonts.load(`500 20px ${MONO}`).then(() => { dirty = true; if (calm.matches) still(); });

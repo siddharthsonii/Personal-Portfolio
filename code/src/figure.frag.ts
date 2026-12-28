@@ -26,7 +26,7 @@ float shades(vec3 p){
   return min(d,cap(q,vec3(.38,.1,.56),vec3(.63,.07,-.05),.022,.018));
 }
 float head(vec3 p){
-  p.y-=.12;vec3 q=vec3(abs(p.x),p.yz),m=q;m.y-=H*(q.x*q.x*2.7-.008);m.x*=1.-H*.32;m.z+=H*q.x*q.x*.7;
+  p.y-=.12;vec3 q=vec3(abs(p.x),p.yz),m=q;m.y-=H*(q.x*q.x*2.4-.006)*(1.+p.x*2.2);m.x*=1.-H*.12;m.z+=H*q.x*q.x*.5;
   float d=ell(p-vec3(0.,.3,-.14),vec3(.6,.62,.74));
   d=smin(d,ell(p-vec3(0.,-.1,.1),vec3(.49,.66,.5)),.2);
   d=smin(d,ell(p-vec3(0.,-.5,.2),vec3(.33,.27,.33)),.2);
@@ -38,9 +38,9 @@ float head(vec3 p){
   d=smin(d,cap(p,vec3(0.,.17,.56),vec3(0.,-.16,.75),.04,.072),.07);
   d=smin(d,length(q-vec3(.075,-.185,.645))-.05,.05);
   d=smin(d,ell(p-vec3(0.,-.4,.5),vec3(.2,.13,.13)),.1);
-  d=smin(d,ell(m-vec3(0.,-.352,.615),vec3(.165,.038,.075)),.025);
-  d=smin(d,ell(m-vec3(0.,-.436,.605),vec3(.14,.05,.075)),.025);
-  d=smax(d,-cap(m,vec3(0.,-.391-J*.03,.69),vec3(.15-J*.05,-.395-J*.02,.6),.013+J*.055,.01+J*.02),.02);
+  d=smin(d,ell(m-vec3(0.,-.352,.615),vec3(.145,.036,.07)),.035);
+  d=smin(d,ell(m-vec3(0.,-.436,.605),vec3(.12,.046,.07)),.035);
+  d=smax(d,-cap(m,vec3(0.,-.391-J*.03,.69),vec3(.15-J*.05,-.392-J*.015,.61),.008+J*.04,.007+J*.015),.018);
   d=smin(d,length(p-vec3(0.,-.64,.46))-.1,.14);
   float ear=ell(q-vec3(.6,.02,-.1),vec3(.06,.18,.12));ear=smax(ear,-ell(q-vec3(.66,.03,-.06),vec3(.05,.11,.07)),.04);
   d=smin(d,ear,.05);
@@ -143,7 +143,8 @@ void main(){
     solid=1.;if(A>8.5)col=col*1.5+X*.1;
     if(A+B<.5){
       vec3 o=q-vec3(0.,.12,0.);
-      col+=(mix(X,Y,.45)*.16+.03)*max(n.z,0.)*ao;
+      // A soft light from the front keeps the mouth and eyes from falling into shadow.
+      col+=(mix(X,Y,smoothstep(.2,-.2,o.x))*.3+.03)*max(n.z,0.)*(.45+.55*ao);
       if(phones(o)<.008){
         float ring=length(vec2(length(o.yz-vec2(0.,-.08))-.12,abs(o.x)-.765));
         col=col*.55+vec3(.03,.035,.06)+(o.x>0.?X:Y)*(smoothstep(.06,.02,ring)*(.7+O*.9)+smoothstep(.7,.77,abs(o.x))*(.15+O*.35)*step(o.y,.26));
@@ -156,9 +157,9 @@ void main(){
         if(edge>.8||g.z<.5)col=vec3(1.,.97,.93)*(edge>.8&&g.z>.5?.95:.5);
       }float side=sign(o.x);vec3 w=o-vec3(.2*side,.045,.475);
       if(length(w)<.1105&&w.z>.03){
-        vec2 g=w.xy-vec2(E.x*.03,.004+E.y*.022);float r=length(g),lid=.041+E.y*.01-w.x*w.x*2.6-E.z*.1,low=-.047+H*.012+w.x*w.x*2.2+E.z*.012;vec3 skin=col;
+        vec2 g=w.xy-vec2(E.x*.03,.004+E.y*.022);float r=length(g),lid=.037+E.y*.01-w.x*w.x*2.6-E.z*.1,low=-.047+H*.012+w.x*w.x*2.2+E.z*.012;vec3 skin=col;
         float ray=.75+.25*sin(atan(g.y,g.x)*26.);
-        col=mix(vec3(.62,.66,.74)*(.35+a*.6+b*.5),mix(X,vec3(1.),.35)*1.25*ray,smoothstep(.053,.049,r));
+        col=mix(mix(skin,vec3(.66,.67,.72)*(.42+a*.4+b*.35),.75),mix(Y,vec3(.75,.95,1.),.5)*1.15*ray*(.55+.45*smoothstep(.062,.04,r)),smoothstep(.062,.057,r));
         col=mix(col,vec3(0.),smoothstep(.025,.0235,r));
         col+=vec3(1.)*smoothstep(.0085,.006,length(g-vec2(.017,.019)))*smoothstep(60.,12.,P.z);
         col*=.45+.55*smoothstep(0.,.016,lid-w.y);
