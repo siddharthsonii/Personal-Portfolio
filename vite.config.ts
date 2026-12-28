@@ -2,9 +2,9 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 
-// Four pages: the keyboard site at /, the lens site at /lens, the dusk site at /door and the code site at /code.
+// The code site is the home page, and stays at /code for links already shared. Earlier sites: /keyboard, /lens and /door.
 export default defineConfig({
   base: './',
   plugins: [react(), tailwindcss()],
-  build: { chunkSizeWarningLimit: 1200, rollupOptions: { input: { main: 'index.html', lens: 'lens/index.html', door: 'door/index.html', code: 'code/index.html' } } },
+  build: { chunkSizeWarningLimit: 1200, rollupOptions: { input: { main: 'index.html', keyboard: 'keyboard/index.html', lens: 'lens/index.html', door: 'door/index.html', code: 'code/index.html' } } },
 });
