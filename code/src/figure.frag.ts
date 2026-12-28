@@ -1,0 +1,134 @@
+/* A figure lit by two lamps, drawn at four pixels per character. The page then prints it in text, which starts out as this very file.
+   A and B are the shapes to blend, K how far along. P is where it stands and its size, V which way it faces. */
+export const figure = `precision highp float;
+uniform vec2 R, V, C; uniform vec3 P; uniform float A, B, K, T, L;
+float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+mat2 rot(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}
+float smin(float a,float b,float k){float h=max(k-abs(a-b),0.)/k;return min(a,b)-h*h*k*.25;}
+float smax(float a,float b,float k){return -smin(-a,-b,k);}
+float ell(vec3 p,vec3 r){float k0=length(p/r),k1=length(p/(r*r));return k0*(k0-1.)/k1;}
+float cap(vec3 p,vec3 a,vec3 b,float r1,float r2){vec3 d=b-a,e=p-a;float h=clamp(dot(e,d)/dot(d,d),0.,1.);return length(e-d*h)-mix(r1,r2,h);}
+float box(vec3 p,vec3 b,float r){vec3 q=abs(p)-b+r;return length(max(q,0.))+min(max(q.x,max(q.y,q.z)),0.)-r;}
+float cyl(vec3 p,float r,float h,float e){vec2 d=vec2(length(p.xz)-r,abs(p.y)-h)+e;return min(max(d.x,d.y),0.)+length(max(d,0.))-e;}
+
+float head(vec3 p){
+  p.y-=.12;vec3 q=vec3(abs(p.x),p.yz);
+  float d=ell(p-vec3(0.,.3,-.14),vec3(.6,.62,.74));
+  d=smin(d,ell(p-vec3(0.,-.1,.1),vec3(.49,.66,.5)),.2);
+  d=smin(d,ell(p-vec3(0.,-.5,.2),vec3(.33,.27,.33)),.2);
+  d=smin(d,length(q-vec3(.32,-.1,.36))-.13,.2);
+  d=smin(d,cap(q,vec3(.08,.2,.565),vec3(.33,.2,.44),.055,.045),.12);
+  d=smax(d,-(length(q-vec3(.205,.055,.68))-.125),.14);
+  d=smin(d,length(q-vec3(.2,.045,.475))-.092,.03);
+  d=smin(d,cap(q,vec3(.1,.075,.555),vec3(.3,.07,.5),.02,.02),.05);
+  d=smin(d,cap(p,vec3(0.,.17,.56),vec3(0.,-.16,.75),.04,.072),.07);
+  d=smin(d,length(q-vec3(.075,-.185,.645))-.05,.05);
+  d=smin(d,ell(p-vec3(0.,-.4,.5),vec3(.2,.13,.13)),.1);
+  d=smin(d,ell(p-vec3(0.,-.352,.615),vec3(.165,.038,.075)),.025);
+  d=smin(d,ell(p-vec3(0.,-.436,.605),vec3(.14,.05,.075)),.025);
+  d=smax(d,-cap(q,vec3(0.,-.391,.69),vec3(.15,-.395,.6),.013,.01),.02);
+  d=smin(d,length(p-vec3(0.,-.64,.46))-.1,.14);
+  float ear=ell(q-vec3(.6,.02,-.1),vec3(.06,.18,.12));ear=smax(ear,-ell(q-vec3(.66,.03,-.06),vec3(.05,.11,.07)),.04);
+  d=smin(d,ear,.05);
+  d=smin(d,cap(p,vec3(0.,-.4,-.2),vec3(0.,-1.35,-.3),.3,.3),.16);
+  d=smin(d,ell(p-vec3(0.,-1.62,-.3),vec3(1.15,.42,.42)),.3);
+  return d;
+}
+float key(vec3 p){
+  p.xy=rot(-.62)*p.xy;vec3 q=p-vec3(0.,.5,0.);
+  float d=length(vec2(length(q.xy)-.36,q.z))-.115;
+  d=smin(d,cap(p,vec3(0.,.1,0.),vec3(0.,-1.,0.),.085,.085),.08);
+  d=min(d,box(p-vec3(.2,-.88,0.),vec3(.18,.07,.06),.02));
+  return min(d,box(p-vec3(.16,-.64,0.),vec3(.14,.07,.06),.02));
+}
+float bowl(vec3 p){
+  p.yz=rot(.42)*p.yz;p.y-=.12;
+  float d=smax(abs(length(p)-.82)-.05,p.y,.05);
+  d=min(d,cyl(p-vec3(0.,-.84,0.),.3,.07,.03));
+  d=min(d,length(p-vec3(-.32,.02,.12))-.33);d=min(d,length(p-vec3(.34,.0,.2))-.29);d=min(d,length(p-vec3(.06,.1,-.3))-.34);
+  return min(d,cap(p,vec3(.06,.4,-.3),vec3(.14,.62,-.3),.03,.02));
+}
+float brackets(vec3 p){
+  float r=.095;vec3 q=vec3(abs(p.x),p.yz);
+  float d=cap(vec3(q.x,abs(p.y),p.z),vec3(1.06,0.,0.),vec3(.58,.48,0.),r,r);
+  return min(d,cap(p,vec3(-.2,-.68,0.),vec3(.2,.68,0.),r,r));
+}
+float robot(vec3 p){
+  vec3 q=vec3(abs(p.x),p.yz);p.y+=.08;q.y+=.08;
+  float d=box(p,vec3(.74,.58,.5),.2);
+  d=smax(d,-box(p-vec3(0.,.03,.54),vec3(.58,.38,.12),.1),.04);
+  d=min(d,length(q-vec3(.25,.1,.43))-.12);
+  d=min(d,cap(q,vec3(0.,-.18,.44),vec3(.18,-.13,.44),.03,.03));
+  d=min(d,cap(q,vec3(.7,0.,0.),vec3(.88,0.,0.),.14,.14));
+  d=min(d,cap(p,vec3(0.,.5,0.),vec3(0.,.86,0.),.03,.03));
+  return min(d,length(p-vec3(0.,.94,0.))-.1);
+}
+float disks(vec3 p){
+  p.yz=rot(.42)*p.yz;float y=p.y-.5*clamp(floor(p.y/.5+.5),-1.,1.);
+  float d=cyl(vec3(p.x,y,p.z),.7,.18,.05);
+  return min(d,length(vec3(abs(p.x)-.0,y,p.z)-vec3(.42,.0,.57))-.05);
+}
+float bubble(vec3 p){
+  p.y-=.1;float d=box(p,vec3(.92,.58,.2),.2);
+  d=smin(d,cap(p,vec3(-.42,-.45,0.),vec3(-.66,-.9,0.),.17,.02),.12);
+  float x=p.x-.42*clamp(floor(p.x/.42+.5),-1.,1.);
+  return smax(d,-(length(vec3(x,p.y,p.z-.2))-.12),.03);
+}
+float paper(vec3 p){
+  p.yz=rot(-.1)*p.yz;float d=box(p-vec3(0.,0.,.03*sin(p.x*5.)),vec3(.72,.9,.05),.03);
+  d=min(d,box(p-vec3(0.,.62,.1+.03*sin(p.x*5.)),vec3(.56,.11,.05),.02));
+  d=min(d,box(p-vec3(-.3,.12,.1),vec3(.26,.25,.05),.02));
+  float y=p.y+.52-.17*clamp(floor((p.y+.52)/.17+.5),-1.,1.);
+  d=min(d,box(vec3(p.x,y,p.z-.09),vec3(.56,.035,.04),.01));
+  y=p.y-.13-.17*clamp(floor((p.y-.13)/.17+.5),-1.,1.);
+  return min(d,box(vec3(p.x-.31,y,p.z-.09),vec3(.25,.035,.04),.01));
+}
+float shape(float i,vec3 p){
+  if(i<.5)return head(p);if(i<1.5)return key(p);if(i<2.5)return bowl(p);if(i<3.5)return brackets(p);
+  if(i<4.5)return robot(p);if(i<5.5)return disks(p);if(i<6.5)return bubble(p);return paper(p);
+}
+float map(vec3 p){
+  if(K<.001)return shape(A,p);if(K>.999)return shape(B,p);
+  return mix(shape(A,p),shape(B,p),K);
+}
+void main(){
+  vec2 f=(gl_FragCoord.xy-.5*R)*vec2(C.x/C.y,1.)/R.y,p=(f-P.xy)/P.z;
+  float seed=hash(floor(gl_FragCoord.xy*.5)),busy=sin(K*3.14159);
+  vec3 col=vec3(0.);
+  vec3 ro=vec3(p*2.6,4.),rd=normalize(vec3(p*.32,-1.));
+  mat2 ry=rot(V.x),rx=rot(V.y);
+  ro.yz=rx*ro.yz;rd.yz=rx*rd.yz;ro.xz=ry*ro.xz;rd.xz=ry*rd.xz;
+  float t=2.2,d=1.;bool hit=false;
+  if(dot(p,p)<1.6)for(int i=0;i<64;i++){d=map(ro+rd*t);if(d<.003){hit=true;break;}t+=d*.82;if(t>6.4)break;}
+  if(hit){
+    vec3 q=ro+rd*t;vec2 e=vec2(.006,-.006);
+    vec3 n=normalize(e.xyy*map(q+e.xyy)+e.yyx*map(q+e.yyx)+e.yxy*map(q+e.yxy)+e.xxx*map(q+e.xxx));
+    float ao=clamp(.12+map(q+n*.09)*6.+map(q+n*.22)*1.5,0.,1.);
+    n.xz=n.xz*ry;n.yz=n.yz*rx;
+    float a=max(dot(n,normalize(vec3(.85,.45,.5))),0.),b=max(dot(n,normalize(vec3(-.95,.1,.35))),0.);
+    float s=pow(max(dot(n,normalize(vec3(.4,.35,1.))),0.),18.),rim=pow(1.-max(n.z,0.),2.5);
+    col=vec3(1.,.36,.2)*pow(a,1.25)*1.05+vec3(.22,.42,1.)*pow(b,1.15)*1.05+vec3(1.,.93,.88)*s*.5+vec3(.4,.5,1.)*rim*.22+vec3(.05,.06,.13);
+    col*=ao;col=pow(col,vec3(1.35))*1.25;
+    float low=smoothstep(-1.12,-.5,p.y*2.6/1.);
+    if(seed>low*1.1+.02||seed<busy*.55)col*=.12;
+  }
+  col*=L;
+  gl_FragColor=vec4(col,1.);
+}`;
+
+/** Prints the figure: each small pixel becomes one character, heavier where the light is stronger. */
+export const print = `precision highp float;
+uniform sampler2D S, G, W; uniform vec2 R, N, M; uniform float T, Q;
+float h(float x){return fract(sin(x*91.7)*4375.5);}
+void main(){
+  vec2 px=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y),g=px/R*N,c=floor(g),u=fract(g);
+  vec3 col=texture2D(S,vec2(c.x+.5,N.y-c.y-.5)/N).rgb;
+  vec2 m=(px-M)/R.y;col+=vec3(.2,.24,.42)*exp(-dot(m,m)*26.)*.62;
+  vec3 glow=texture2D(S,vec2(px.x/R.x,1.-px.y/R.y)).rgb*.34;
+  float l=max(col.r,max(col.g,col.b));if(l<.03){gl_FragColor=vec4(glow,max(glow.r,max(glow.g,glow.b)));return;}
+  float r=h(c.y),x=c.x+floor(T*(.4+2.2*r))*sign(r-.5);
+  float id=floor(texture2D(W,(vec2(x,c.y+floor(h(c.y+3.)*90.))+.5)/vec2(256.,Q)).a*255.+.5);
+  float k=l>.62?2.:l>.26?1.:0.;
+  vec2 a=(vec2(mod(id,32.),floor(id/32.)+k*8.)+clamp(u,.02,.98))/vec2(32.,24.);
+  float ink=texture2D(G,a).a;vec3 o=glow+pow(col,vec3(.75))*1.25*ink;gl_FragColor=vec4(o,clamp(max(ink*l*1.6,max(glow.r,max(glow.g,glow.b))),0.,1.));
+}`;
