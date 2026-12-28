@@ -79,7 +79,7 @@ export function Figure() {
       const stop = near(); if (!stop) return;
       if (dt === Infinity) { from = to = Math.max(0, stop.form); k = 1; now = { ...stop.pose }; }
       now ??= { ...stop.pose };
-      const goal = calm.matches || stop !== stops[0] ? 0 : Math.min(1, scrollY / dive);
+      const goal = calm.matches || stop !== stops[0] ? 0 : Math.min(1, Math.max(0, scrollY / dive)); // Safari bounces past the top, where scrollY is negative.
       if (stop.form !== to && k >= 1) {
         // Leaving or entering through the visor: cut in the dark, then let the next thing arrive.
         if (deep > 0.6 || (stop === stops[0] && scrollY > dive * 0.6)) { from = to = stop.form; now = { ...stop.pose, s: stop.pose.s * 0.55, l: 0 }; deep = stop === stops[0] ? 1 : 0; }
