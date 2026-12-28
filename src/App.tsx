@@ -1,28 +1,25 @@
-import { ReactLenis } from 'lenis/react';
-import 'lenis/dist/lenis.css';
-import { MotionConfig, useReducedMotion } from 'motion/react';
-import { AiWork } from './components/AiWork';
-import { Career } from './components/Career';
-import { Closing } from './components/Closing';
+import { MotionConfig } from 'motion/react';
+import { Access } from './components/Access';
+import { Building } from './components/Building';
+import { Contact } from './components/Contact';
+import { Doorway } from './components/Doorway';
 import { Hero } from './components/Hero';
-import { Nav } from './components/Nav';
-import { Tools } from './components/Tools';
-import { Work } from './components/Work';
+import { Projects } from './components/Projects';
+import { Records } from './components/Records';
 
 export default function App() {
-  const calm = useReducedMotion();
   return (
     <MotionConfig reducedMotion="user">
-      {!calm && <ReactLenis root options={{ lerp: 0.11, anchors: true }} />}
-      <Nav />
-      <main className="overflow-x-clip">
-        <Hero />
-        <AiWork />
-        <Work />
-        <Career />
-        <Tools />
-        <Closing />
+      <Hero />
+      <main>
+        <Doorway from="marigold" to="bottle" leaf="vermilion" left="Mind" right="the step" />
+        <Access />
+        <Doorway from="bottle" to="pink" leaf="marigold" left="My own" right="work" />
+        <Projects />
+        <Building />
+        <Records />
       </main>
+      <Contact />
     </MotionConfig>
   );
 }

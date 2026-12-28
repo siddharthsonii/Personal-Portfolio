@@ -19,7 +19,7 @@ const spring = { type: 'spring', stiffness: 260, damping: 26 } as const;
 const Panel = ({ children, r }: { children: ReactNode; r: React.Ref<HTMLDivElement> }) => (
   <div ref={r} aria-hidden="true" className="flex h-full flex-col justify-center gap-3 p-4 text-[15px] leading-snug md:p-[clamp(20px,3vw,52px)] md:text-[17px]">{children}</div>
 );
-const box = 'rounded-2xl bg-[#232326]';
+const box = 'rounded-2xl bg-[var(--demo-box)]';
 
 function Recipes() {
   const all = [['Vegetable korma', ['Milk', 'Nuts']], ['Lentil soup', ['Celery']], ['Peanut noodles', ['Nuts', 'Gluten', 'Soy']], ['Baked fish', ['Fish']], ['Rice pudding', ['Milk']]] as const;
@@ -54,7 +54,7 @@ function Codegen() {
 }
 const Bubble = ({ me, children }: { me?: boolean; children: ReactNode }) => (
   <motion.div layout initial={{ opacity: 0, y: 18, scale: 0.94 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0 }} transition={spring}
-    className={`max-w-[82%] rounded-3xl px-5 py-3 ${me ? 'self-end rounded-br-md bg-bone text-night' : 'self-start rounded-bl-md bg-[#2a2a2e]'}`}>{children}</motion.div>
+    className={`max-w-[82%] rounded-3xl px-5 py-3 ${me ? 'self-end rounded-br-md bg-bone text-night' : 'self-start rounded-bl-md bg-[var(--demo-box)]'}`}>{children}</motion.div>
 );
 const Dots = () => <span className="flex gap-1.5 py-1.5">{[0, 1, 2].map((i) => <motion.span key={i} animate={{ y: [0, -5, 0] }} transition={{ repeat: Infinity, duration: 0.8, delay: i * 0.13 }} className="size-2 rounded-full bg-current" />)}</span>;
 function Persona() {
@@ -77,7 +77,7 @@ function Storage() {
     <Panel r={ref}>
       <div className="flex justify-between"><b>my-bucket</b><span className="text-mute">{Math.min(n, 4)} of 4 stored</span></div>
       {files.map(([f, who], i) => { const done = n > i; return (
-        <div key={f} className={`${box} relative overflow-hidden px-4 py-4`}><motion.span initial={false} animate={{ scaleX: done || n === i ? 1 : 0 }} transition={{ duration: n === i ? 0.95 : 0.2, ease: 'easeInOut' }} className="absolute inset-0 origin-left bg-[#38383d]" />
+        <div key={f} className={`${box} relative overflow-hidden px-4 py-4`}><motion.span initial={false} animate={{ scaleX: done || n === i ? 1 : 0 }} transition={{ duration: n === i ? 0.95 : 0.2, ease: 'easeInOut' }} className="absolute inset-0 origin-left bg-[var(--demo-fill)]" />
           <span className="relative flex justify-between gap-3"><span className="truncate">{f}</span><span className={done ? 'text-bone' : 'text-mute'}>{done ? who : n === i ? 'Uploading' : 'Waiting'}</span></span></div>); })}
     </Panel>
   );

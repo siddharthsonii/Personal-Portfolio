@@ -1,4 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
+import { Button } from '@astryxdesign/core/Button';
+import { Dialog } from '@astryxdesign/core/Dialog';
+import { useEffect, useState } from 'react';
 import { resume, resumeDownload } from '../content';
 
 type Link = { href: string; left: number; top: number; width: number; height: number };
@@ -27,38 +29,34 @@ let saved: Promise<Page[]> | null = null;
 const pagesOnce = () => (saved ??= load().catch((e) => { saved = null; throw e; }));
 
 export function ResumeViewer({ open, onClose }: { open: boolean; onClose: () => void }) {
-  const ref = useRef<HTMLDialogElement>(null);
   const [pages, setPages] = useState<Page[]>([]);
   const [bad, setBad] = useState(false);
   useEffect(() => {
-    const box = ref.current; if (!box || !open) return;
+    if (!open) return;
     let gone = false;
-    box.showModal(); setBad(false); document.documentElement.style.overflow = 'hidden';
+    setBad(false);
     pagesOnce().then((p) => { if (!gone) setPages(p); }, () => { if (!gone) setBad(true); });
-    return () => { gone = true; document.documentElement.style.overflow = ''; box.close(); };
+    return () => { gone = true; };
   }, [open]);
   return (
-    <dialog ref={ref} aria-label="Resume" onCancel={(e) => { e.preventDefault(); onClose(); }} data-lenis-prevent
-      className="viewer m-0 h-dvh max-h-none w-full max-w-none bg-night/97 text-bone">
-      <div className="flex h-full flex-col">
-        <div className="flex items-center justify-between gap-3 border-b border-white/15 px-gut py-3">
-          <p className="big text-[22px]">Resume</p>
-          <div className="flex gap-2">
-            <a href={resumeDownload} download="SiddharthSoni_Resume.pdf" className="cap font-semibold"><span className="!px-4">Download</span></a>
-            <button type="button" autoFocus onClick={onClose} className="cap lit font-semibold"><span className="!px-4">Close</span></button>
-          </div>
+    <Dialog isOpen={open} onOpenChange={(v) => { if (!v) onClose(); }} variant="fullscreen" padding={0} aria-label="Résumé">
+      <div className="viewer" data-paint="aubergine">
+        <div className="viewer-bar">
+          <h2>Résumé</h2>
+          <a className="btn" href={resumeDownload} download="SiddharthSoni_Resume.pdf">Download</a>
+          <Button label="Close" variant="primary" size="lg" onClick={onClose} />
         </div>
-        <div tabIndex={0} aria-label="Resume pages" className="flex-1 overflow-y-auto overscroll-contain px-3 py-5 md:py-8" onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
-          {bad ? <p role="alert" className="mx-auto max-w-[30em] pt-[20svh] text-center text-[19px]">The resume couldn’t be shown here. You can still get it with Download.</p>
-            : pages.length === 0 ? <p role="status" className="pt-[20svh] text-center text-[19px] text-mute">Opening the resume…</p>
+        <div tabIndex={0} role="region" aria-label="Résumé pages" className="viewer-pages">
+          {bad ? <p role="alert">The résumé couldn’t be shown here. You can still get it with Download.</p>
+            : pages.length === 0 ? <p role="status">Opening the résumé…</p>
             : pages.map((p, i) => (
-              <div key={p.src} className="relative mx-auto mb-4 w-full max-w-[920px] overflow-hidden rounded-md bg-white" style={{ aspectRatio: p.ratio }}>
-                <img src={p.src} alt="" className="block h-full w-full" />
+              <div key={p.src} className="viewer-page" style={{ aspectRatio: p.ratio }}>
+                <img src={p.src} alt="" />
                 <p className="sr-only">{`Page ${i + 1}. ${p.text}`}</p>
-                {p.links.map((l, k) => <a key={k} href={l.href} target="_blank" rel="noreferrer" aria-label={l.href.replace(/^(mailto|tel):/, '')} className="absolute" style={{ left: `${l.left}%`, top: `${l.top}%`, width: `${l.width}%`, height: `${l.height}%` }} />)}
+                {p.links.map((l, k) => <a key={k} href={l.href} target="_blank" rel="noreferrer" aria-label={l.href.replace(/^(mailto|tel):/, '')} style={{ left: `${l.left}%`, top: `${l.top}%`, width: `${l.width}%`, height: `${l.height}%` }} />)}
               </div>))}
         </div>
       </div>
-    </dialog>
+    </Dialog>
   );
 }
