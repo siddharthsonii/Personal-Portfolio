@@ -16,3 +16,7 @@ React 19, TypeScript, Vite, Tailwind CSS, React Three Fiber, Motion and Lenis.
 ## Lens site
 
 The earlier camera-lens version is served at `/lens`. Its code and text live in `lens/src`, with its content in `lens/src/content.ts`.
+
+## Door site
+
+The dusk version is served at `/door`: one scene of a lit doorway in water that moves from sunset, through night, to dawn. Its text lives in `door/src/content.ts`, its sections in `door/src/components/Sections.tsx`, and its sky in `door/src/sky.frag.ts` and `door/src/components/Sky.tsx`.
