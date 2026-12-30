@@ -10,6 +10,12 @@ The home page is a small robot sculpted in WebGL and printed in its own source c
 
 Resume: replace `public/SiddharthSoni_Resume.pdf`, keeping the same file name. Every site uses it.
 
+## Work page
+
+`/work` shows the live products side by side: Visora and Offerly. Its text and links live in `work/src/main.tsx`, and its look in `work/src/index.css`. The pictures show sample data.
+
+An address that starts with `work.`, or `siddharthsonii-work.vercel.app`, opens this page once it is added to the project under Domains in Vercel. The rule is in `vercel.json`.
+
 ## Keyboard site
 
 The earlier home page, with the 3D keyboard, is served at `/keyboard` from `keyboard/index.html`.

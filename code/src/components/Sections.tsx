@@ -131,7 +131,7 @@ export function Contact() {
       </div>
       <div className="foot">
         <p>{links.map(([k, href]) => <a key={k} href={href} target="_blank" rel="noreferrer me">{k}</a>)}</p>
-        <p>Other sites: <a href="../keyboard/">keyboard</a><a href="../lens/">lens</a><a href="../door/">door</a></p>
+        <p>Other sites: <a href="../work/">work</a><a href="../keyboard/">keyboard</a><a href="../lens/">lens</a><a href="../door/">door</a></p>
       </div>
     </footer>
   );

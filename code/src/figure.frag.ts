@@ -95,10 +95,24 @@ float chip(vec3 p){
   d=min(d,box(vec3(q.x-.84,y,p.z),vec3(.16,.05,.035),.01));
   y=abs(q.y-.2);return min(d,box(vec3(q.x-.54,y,p.z-.1),vec3(.14,.03,.03),.01));
 }
+/* The sun coming up over two hills. */
+float dawn(vec3 p){
+  p.y+=.12;vec3 o=p-vec3(0.,.12,-.1);float d=length(o)-.46;
+  float a=atan(o.x,o.y),n=.5236;a-=n*clamp(floor(a/n+.5),-3.,3.);float l=length(o.xy);
+  d=min(d,cap(vec3(sin(a)*l,cos(a)*l,o.z),vec3(0.,.64,0.),vec3(0.,.86,0.),.055,.04));
+  d=min(d,smax(ell(p-vec3(-.42,-.56,.12),vec3(.78,.5,.36)),-.62-p.y,.05));
+  return min(d,smax(ell(p-vec3(.5,-.62,.34),vec3(.66,.38,.32)),-.62-p.y,.05));
+}
+/* A ring left open where the tick runs out of it. */
+float tick(vec3 p){
+  float a=atan(p.y,p.x)-.62,r=length(p.xy);a=abs(mod(a+3.1416,6.2832)-3.1416);
+  float d=a>.46?length(vec2(r-.78,p.z))-.12:length(vec3(r*cos(a)-.78*cos(.46),r*sin(a)-.78*sin(.46),p.z))-.12;
+  return min(d,min(cap(p,vec3(-.36,.06,0.),vec3(-.04,-.27,0.),.12,.12),cap(p,vec3(-.04,-.27,0.),vec3(.78,.6,0.),.12,.12)));
+}
 float shape(float i,vec3 p){
   if(i<.5)return head(p);if(i<1.5)return key(p);if(i<2.5)return bowl(p);if(i<3.5)return brackets(p);
   if(i<4.5)return robot(p);if(i<5.5)return disks(p);if(i<6.5)return bubble(p);if(i<7.5)return paper(p);
-  if(i<8.5)return helix(p);return chip(p);
+  if(i<8.5)return helix(p);if(i<9.5)return chip(p);if(i<10.5)return dawn(p);return tick(p);
 }
 float map(vec3 p){
   if(K<.001)return shape(A,p);if(K>.999)return shape(B,p);
@@ -122,7 +136,7 @@ void main(){
     float s=pow(max(dot(n,normalize(vec3(.4,.35,1.))),0.),18.),rim=pow(1.-max(n.z,0.),2.5);
     col=X*pow(a,1.25)*1.05+Y*pow(b,1.15)*1.05+vec3(1.,.93,.88)*s*.5+mix(Y,vec3(1.),.3)*rim*.22+vec3(.05,.06,.13);
     col*=ao;col=pow(col,vec3(1.35))*1.25;
-    solid=1.;col=mix(col,col*1.5+X*.1,mix(step(8.5,A),step(8.5,B),K));
+    solid=1.;col=mix(col,col*1.5+X*.1,mix(step(8.5,A)*step(A,9.5),step(8.5,B)*step(B,9.5),K));
     // How much of the robot is here: its face fades in as another shape turns into it.
     float robot=smoothstep(.45,1.,mix(step(A,.5),step(B,.5),K));
     if(robot>0.){
