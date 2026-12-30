@@ -1,7 +1,7 @@
 import { Button } from '@astryxdesign/core/Button';
 import { Theme } from '@astryxdesign/core/theme';
 import { useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
-import { email, heads, jobs, links, projects, resumeDownload, sentence, tools } from '../content';
+import { email, heads, jobs, links, projects, resumeDownload, sentence, tools, type Project as Made } from '../content';
 import { theme } from '../theme';
 import { write } from './Figure';
 import { ResumeViewer } from './ResumeViewer';
@@ -56,25 +56,26 @@ export function Attention() {
   );
 }
 
-export function Work() {
+/** One project: its huge name, with the figure passing in front. `points` are shown on the Work page. */
+export function Project({ p, full }: { p: Made; full?: boolean }) {
   return (
-    <section id="work">
-      <h2 className="sr-only">Projects</h2>
-      {projects.map((p) => (
-        <article key={p.title} className="project wrap" data-form={p.form} data-lamps={JSON.stringify(p.lamps)} style={{ '--lamp': `rgb(${p.lamps[0].map((c) => c * 255).join(' ')})`, '--n': p.title.length, '--w': Math.max(...p.title.split(' ').map((w) => w.length)) } as CSSProperties}>
-          <h3>{p.title.split(' ').map((w, i) => <span key={w}>{i > 0 && ' '}<span className="nb">{w}</span></span>)}</h3>
-          <div className="col">
-            <p className="lead">{p.text}</p>
-            <p className="stack">{p.stack}</p>
-            {(p.live || p.code) && <p className="actions">
-              {p.live && <a className="btn solid" href={p.live} target="_blank" rel="noreferrer">Live site<span className="sr-only"> of {p.title}</span></a>}
-              {p.code && <a className="btn" href={p.code} target="_blank" rel="noreferrer">Read the code<span className="sr-only"> for {p.title}</span></a>}
-            </p>}
-          </div>
-        </article>
-      ))}
-    </section>
+    <article id={p.title.toLowerCase().replaceAll(' ', '-')} className="project wrap" data-form={p.form} data-lamps={JSON.stringify(p.lamps)} style={{ '--lamp': `rgb(${p.lamps[0].map((c) => c * 255).join(' ')})`, '--n': p.title.length, '--w': Math.max(...p.title.split(' ').map((w) => w.length)) } as CSSProperties}>
+      <h3>{p.title.split(' ').map((w, i) => <span key={w}>{i > 0 && ' '}<span className="nb">{w}</span></span>)}</h3>
+      <div className="col">
+        <p className="lead">{p.text}</p>
+        {full && p.points && <ul className="points">{p.points.map((t) => <li key={t}>{t}</li>)}</ul>}
+        <p className="stack">{p.stack}</p>
+        {(p.live || p.code) && <p className="actions">
+          {p.live && <a className="btn solid" href={p.live} target="_blank" rel="noreferrer">{full ? `Open ${p.title}` : <>Live site<span className="sr-only"> of {p.title}</span></>}</a>}
+          {p.code && <a className="btn" href={p.code} target="_blank" rel="noreferrer">Read the code<span className="sr-only"> for {p.title}</span></a>}
+        </p>}
+      </div>
+    </article>
   );
+}
+
+export function Work() {
+  return <section id="work"><h2 className="sr-only">Projects</h2>{projects.map((p) => <Project key={p.title} p={p} />)}</section>;
 }
 
 /** A career drawn as a git history: work on the main line, study on a branch that merges in. */

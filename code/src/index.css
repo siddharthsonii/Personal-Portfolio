@@ -81,6 +81,9 @@ h3 { font-size: var(--text-title); line-height: 1.08; }
 .project h3 { position: relative; z-index: -2; margin-left: -0.04em; font-size: min(calc((100vw - 2 * var(--gut)) / (var(--n) * 0.55)), 34svh); line-height: 0.95; white-space: nowrap; color: color-mix(in oklab, var(--lamp) 45%, var(--color-cloud)); }
 .project .col { max-width: min(42%, 640px); }
 .project .btn:hover { background: var(--lamp); border-color: var(--lamp); }
+/* The Work page: the same hero, with a name short enough to go bigger. */
+.work-page h1 { font-size: clamp(64px, min(12vw, 26svh), 230px); }
+.points { display: grid; gap: 4px; max-width: 30em; margin-top: 16px; }
 .stack { margin-top: 16px; color: var(--color-dim); }
 
 #experience { padding-block: clamp(140px, 16vw, 260px) clamp(80px, 9vw, 160px); }
