@@ -10,7 +10,7 @@ export function Hero() {
   return (
     <header className="hero wrap" id="top" data-form="0" data-big="">
       <div className="stage">
-      <nav aria-label="Main"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#resume">Résumé</a><a href="#contact">Contact</a></nav>
+      <nav aria-label="Main"><a href="../work/">Work</a><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#resume">Résumé</a><a href="#contact">Contact</a></nav>
       <div className="hero-copy">
         <h1>Siddharth <br />Soni</h1>
         <p className="lead">Full stack AI engineer in Bengaluru, building <span className="nb">sign-in</span> and access at Aquera Labs.</p>
