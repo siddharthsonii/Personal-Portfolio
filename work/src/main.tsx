@@ -14,7 +14,7 @@ function Hero() {
         <nav aria-label="Main"><a href="../">Home</a><a href="../#experience">Experience</a><a href="../#resume">Résumé</a><a href="#contact">Contact</a></nav>
         <div className="hero-copy">
           <h1>Work</h1>
-          <p className="lead">Two websites I built that you can open and use today.</p>
+          <p className="lead">Three websites I built that you can open and use today.</p>
           <p className="actions">{live.map((p, i) => <a key={p.title} className={i ? 'btn' : 'btn solid'} href={`#${p.title.toLowerCase()}`}>{p.title}</a>)}</p>
         </div>
         <p className="caption">Siddharth Soni, full stack AI engineer</p>

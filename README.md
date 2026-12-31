@@ -12,7 +12,7 @@ Resume: replace `public/SiddharthSoni_Resume.pdf`, keeping the same file name. E
 
 ## Work page
 
-`/work` shows the live products, Visora and Offerly, in the design of the home page. It uses the same components and text: any project with `points` in `code/src/content.ts` appears there. The page itself is `work/src/main.tsx`.
+`/work` shows the live products, Planora, Visora and Offerly, in the design of the home page. It uses the same components and text: any project with `points` in `code/src/content.ts` appears there. The page itself is `work/src/main.tsx`.
 
 An address that starts with `work.`, or `siddharthsonii-work.vercel.app`, opens this page once it is added to the project under Domains in Vercel. The rule is in `vercel.json`.
 

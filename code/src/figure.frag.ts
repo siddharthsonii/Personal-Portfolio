@@ -109,10 +109,25 @@ float tick(vec3 p){
   float d=a>.46?length(vec2(r-.78,p.z))-.12:length(vec3(r*cos(a)-.78*cos(.46),r*sin(a)-.78*sin(.46),p.z))-.12;
   return min(d,min(cap(p,vec3(-.36,.06,0.),vec3(-.04,-.27,0.),.12,.12),cap(p,vec3(-.04,-.27,0.),vec3(.78,.6,0.),.12,.12)));
 }
+/* A paper kite leaning into the wind, with two sticks across it and bows on its tail. */
+float bow(vec3 p){p=abs(p);return max(box(p-vec3(.11,0.,0.),vec3(.11,.09,.045),.02),(p.y-p.x*.75-.02)*.8);}
+float kite(vec3 p){
+  p.xy=rot(-.38)*p.xy;p.y-=.4;
+  vec3 q=vec3(abs(p.x),p.y,p.z+.12*p.x*p.x);
+  vec2 n=q.y>0.?normalize(vec2(.62,.62)):normalize(vec2(.8,.62));
+  float d=max(dot(vec2(q.x,abs(q.y)),n)-.62*n.x,abs(q.z)-.045)-.02;
+  d=smax(d,-max(abs(abs(q.x)*.9+abs(q.y+.02)*.9-.27)-.018,.02-q.z),.01);
+  d=min(d,cap(q,vec3(0.,.6,.05),vec3(0.,-.78,.05),.032,.032));
+  d=min(d,length(vec2(length(vec2(q.x,q.y+.62))-.88,q.z-.05))-.028+step(.63,q.x)*.3+step(q.y,0.)*.3);
+  float y=p.y+.8,w=.1*sin(y*7.+T*2.);
+  d=min(d,max(length(vec2(p.x-w,p.z))-.026,max(y,-y-.58))*.7);
+  float c=clamp(floor((-y)/.21+.5),1.,2.);
+  return min(d,bow(vec3(p.x-.1*sin(-c*1.47+T*2.),y+c*.21+.03,p.z))*.8);
+}
 float shape(float i,vec3 p){
   if(i<.5)return head(p);if(i<1.5)return key(p);if(i<2.5)return bowl(p);if(i<3.5)return brackets(p);
   if(i<4.5)return robot(p);if(i<5.5)return disks(p);if(i<6.5)return bubble(p);if(i<7.5)return paper(p);
-  if(i<8.5)return helix(p);if(i<9.5)return chip(p);if(i<10.5)return dawn(p);return tick(p);
+  if(i<8.5)return helix(p);if(i<9.5)return chip(p);if(i<10.5)return dawn(p);if(i<11.5)return tick(p);return kite(p);
 }
 float map(vec3 p){
   if(K<.001)return shape(A,p);if(K>.999)return shape(B,p);
