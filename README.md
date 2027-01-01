@@ -16,6 +16,15 @@ Resume: replace `public/SiddharthSoni_Resume.pdf`, keeping the same file name. E
 
 An address that starts with `work.`, or `siddharthsonii-work.vercel.app`, opens this page once it is added to the project under Domains in Vercel. The rule is in `vercel.json`.
 
+## Studio site
+
+`/studio` is a blue studio with a small 3D character who introduces himself out loud. Everything is built from code: there are no model or video files.
+
+- His looks, what he says, and his gestures: `studio/src/content.ts`
+- Your own voice: put a recording in `public` and set `recording` in `studio/src/content.ts`. Until then the browser reads the lines aloud, and a browser without a voice shows them as captions
+- The character: `studio/src/character.ts`. The room: `studio/src/stage.ts`. Speech and mouth shapes: `studio/src/voice.ts`
+- Jobs, projects, tools and links come from `code/src/content.ts`
+
 ## Keyboard site
 
 The earlier home page, with the 3D keyboard, is served at `/keyboard` from `keyboard/index.html`.
