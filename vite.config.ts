@@ -2,7 +2,7 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 
-// The code site is the home page, and stays at /code for links already shared. /work lists the live products. /studio is the blue studio with the talking character. Earlier sites: /keyboard, /lens and /door.
+// The code site is the home page, and stays at /code for links already shared. /work lists the live products. /studio is the product page with the 3D laptop. Earlier sites: /keyboard, /lens and /door.
 export default defineConfig({
   base: './',
   plugins: [react(), tailwindcss()],

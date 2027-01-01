@@ -18,11 +18,11 @@ An address that starts with `work.`, or `siddharthsonii-work.vercel.app`, opens 
 
 ## Studio site
 
-`/studio` is a blue studio with a small 3D character who introduces himself out loud. Everything is built from code: there are no model or video files.
+`/studio` is a quiet, bright product page with one 3D laptop. It opens, turns to show the live products, and comes apart to show what each part of the work is. The laptop is built from code: there are no model or video files.
 
-- His looks, what he says, and his gestures: `studio/src/content.ts`
-- Your own voice: put a recording in `public` and set `recording` in `studio/src/content.ts`. Until then the browser reads the lines aloud, and a browser without a voice shows them as captions
-- The character: `studio/src/character.ts`. The room: `studio/src/stage.ts`. Speech and mouth shapes: `studio/src/voice.ts`
+- Text, highlights, laptop colours and the spoken intro: `studio/src/content.ts`
+- Your own voice: put a recording in `public` and set `recording` in the same file. Until then the browser reads the lines aloud, and a browser without a voice shows them as captions
+- The laptop: `studio/src/laptop.ts`. Light and camera: `studio/src/stage.ts`. What happens on scroll: `studio/src/main.tsx`
 - Jobs, projects, tools and links come from `code/src/content.ts`
 
 ## Keyboard site
